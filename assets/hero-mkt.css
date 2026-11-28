@@ -234,9 +234,20 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .mk-aud .sb .mk-who, .mk-out.sb .mk-who { color: var(--cyan-700); }
 .mk-aud .ld .mk-who { color: #6a46d8; }
 
-/* Footer lockup: one-line tagline in the official lockup's proportion (about 0.29 of the wordmark size), spanning the full logo */
-.ft-brand .brand svg { width: 68px; height: 68px; margin-right: -6px; }
-.ft-brand .wordmark { font-size: 48px; }
-.ft-tagline { display: block; width: 270.6px; height: auto; margin: 0 0 0 13.1px; overflow: visible; }
-.ft-tagline text { font: 700 12.4px Inter, -apple-system, system-ui, sans-serif; fill: #475467; }
-.ft-brand .mono { margin-top: 22px; margin-left: 13.1px; }
+/* Footer lockup: one-line bold tagline from the edge of the C to the end of Maker */
+.ft-brand .brand { margin-top: -9px; margin-left: -10.8px; }
+.ft-brand .brand svg { width: 56px; height: 56px; margin-right: -5px; }
+.ft-brand .wordmark { font-size: 40px; }
+.ft-tagline { display: block; width: 224.9px; height: auto; margin: 0; overflow: visible; }
+.ft-tagline text { font: 700 10.2px Inter, -apple-system, system-ui, sans-serif; fill: #475467; }
+.ft-brand .mono { margin-top: 14px; font-size: 13.5px; }
+
+/* Tighter footer: less padding, columns aligned to the top of the logo, closer link rows */
+.site-footer { padding-block: clamp(40px, 4.5vw, 56px) 24px; }
+.ft-top.ft-3 { align-items: start; gap: 24px 32px; }
+.ft-top.ft-3 .ft-col h4 { margin-bottom: 12px; line-height: 1; }
+.ft-top.ft-3 .ft-col ul { gap: 9px; }
+.ft-top.ft-3 .ft-col li { line-height: 1.3; }
+.ft-top.ft-3 .ft-col a { font-size: 14.5px; line-height: 1.35; }
+.site-footer .ft-legal { margin-top: 32px; padding-top: 16px; }
+.site-footer .ft-notes { margin-top: 12px; }

@@ -238,7 +238,7 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .ft-brand .brand { margin-top: -9px; margin-left: -10.8px; }
 .ft-brand .brand svg { width: 56px; height: 56px; margin-right: -5px; }
 .ft-brand .wordmark { font-size: 40px; }
-.ft-tagline { display: block; width: 224.9px; height: auto; margin: 0; overflow: visible; }
+.ft-tagline { display: block; width: 224.9px; height: auto; margin: -7px 0 0; overflow: visible; }
 .ft-tagline text { font: 700 10.2px Inter, -apple-system, system-ui, sans-serif; fill: #475467; }
 .ft-brand .mono { margin-top: 14px; font-size: 13.5px; }
 

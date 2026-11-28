@@ -228,3 +228,8 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
   .site-header .nav-item:hover .nav-trigger svg { transform: rotate(-180deg); }
 }
 @media (prefers-reduced-motion: reduce) { .site-header .dropdown, .site-header .nav-trigger svg { transition: none; } }
+
+/* Audience / outcome labels in the logo colours (the card's paragraph colour was overriding them) */
+.mk-aud .mk-who, .mk-out .mk-who, .mk-card .mk-who, .mk-state .mk-who { color: var(--brand-600); }
+.mk-aud .sb .mk-who, .mk-out.sb .mk-who { color: var(--cyan-700); }
+.mk-aud .ld .mk-who { color: #6a46d8; }

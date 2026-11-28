@@ -569,3 +569,6 @@ html { scroll-behavior: smooth; }
 
 /* Enough height for the card plus both arcs, so the arcs never touch the card (short screens scroll a little) */
 @media (min-width: 901px) { .hub { min-height: 384px; } }
+/* Challenge / delivers labels: room for descenders under the gradient text, and the exact ClinMaker mark (no coloured disc) */
+.cd-head .cd-h > span { line-height: 1.2; padding-bottom: .12em; margin-bottom: -.12em; }
+.cd-h-mk { width: 30px; height: 30px; padding: 0; margin-block: -6px; margin-right: -2px; background: none; border-radius: 0; }

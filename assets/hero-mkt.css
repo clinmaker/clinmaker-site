@@ -234,9 +234,9 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .mk-aud .sb .mk-who, .mk-out.sb .mk-who { color: var(--cyan-700); }
 .mk-aud .ld .mk-who { color: #6a46d8; }
 
-/* Footer lockup: one-line tagline under the logo, from the C to the end of Maker, in Inter semibold */
+/* Footer lockup: one-line tagline in the official lockup's proportion (about 0.29 of the wordmark size), spanning the full logo */
 .ft-brand .brand svg { width: 68px; height: 68px; margin-right: -6px; }
 .ft-brand .wordmark { font-size: 48px; }
-.ft-tagline { display: block; width: 270.6px; height: auto; margin: 4px 0 0 13.1px; overflow: visible; }
-.ft-tagline text { font: 600 11.6px Inter, -apple-system, system-ui, sans-serif; fill: #3d4757; }
-.ft-brand .mono { margin-top: 22px; margin-left: 13.1px; }
+.ft-tagline { display: block; width: 283.7px; height: auto; margin: 6px 0 0; overflow: visible; }
+.ft-tagline text { font: 500 13.6px Inter, -apple-system, system-ui, sans-serif; fill: #475467; }
+.ft-brand .mono { margin-top: 22px; }

@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="assets/v7.css?v=20261127b">
   <link rel="stylesheet" href="assets/hero-mkt.css?v=22">
   <link rel="stylesheet" href="assets/hero-b.css?v=6">
-  <link rel="stylesheet" href="assets/hero-b3.css?v=81">
+  <link rel="stylesheet" href="assets/hero-b3.css?v=82">
   <link rel="stylesheet" href="assets/hero-b3-scroll.css?v=5">
   <script src="assets/v7.js?v=20261127b" defer></script>
   <script src="assets/hero-b3.js?v=17" defer></script>
@@ -221,9 +221,9 @@
       </div>
       <div class="rec-proof">
         <p class="rec-proof-k">See it for yourself</p>
-        <a class="rec-video" href="https://www.youtube.com/watch?v=kdJOH643z0Y" target="_blank" rel="noopener" aria-label="Watch ClinMaker's winning submission on YouTube (opens in a new tab)">
+        <a class="rec-video" href="https://www.youtube.com/watch?v=kdJOH643z0Y" target="_blank" rel="noopener" data-yt="kdJOH643z0Y" aria-label="Play ClinMaker's winning submission video">
           <span class="rec-thumb"><span class="rec-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="rec-thumb-t">Winning submission<small>SCOPE 365 Solve Challenge 2026</small></span></span>
-          <span class="rec-video-l">Watch on YouTube →</span>
+          <span class="rec-video-l">Play the video</span>
         </a>
         <a class="link-arrow rec-link" href="https://www.scopesummit.com/scope365/solve" target="_blank" rel="noopener">See all five winners on SCOPE 365 →</a>
       </div>
@@ -307,5 +307,30 @@
     </div>
   </div>
 </footer>
+
+<dialog class="yt-dlg" id="yt-dlg" aria-label="ClinMaker's winning submission video">
+  <button type="button" class="yt-close" aria-label="Close video">×</button>
+  <div class="yt-frame"></div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('yt-dlg'); if (!dlg || typeof dlg.showModal !== 'function') return;
+  var box = dlg.querySelector('.yt-frame');
+  function close() { dlg.close(); }
+  dlg.addEventListener('close', function () { box.innerHTML = ''; });
+  dlg.querySelector('.yt-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  document.querySelectorAll('[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = "ClinMaker's winning submission, SCOPE 365 Solve Challenge 2026";
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(f); dlg.showModal();
+    });
+  });
+})();
+</script>
 </body>
 </html>

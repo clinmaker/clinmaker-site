@@ -375,3 +375,8 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .bp-head .crumbs { display: flex; gap: 8px; align-items: center; font: 500 13px/1 var(--sans); color: var(--ink-muted); }
 .bp-head .crumbs a { color: var(--ink-muted); text-decoration: none; } .bp-head .crumbs a:hover { color: var(--ink); }
 .bp-more-sec + .section { padding-top: clamp(24px, 3vw, 40px); }
+
+/* Platform map without status labels */
+.pmx .pm-card { grid-template-columns: auto minmax(0, 1fr); }
+.pmx .pmx-cap { justify-content: center; text-align: center; }
+.pmx .pmx-stages::before { background: linear-gradient(90deg, var(--brand-500), #8a55d8 55%, var(--cyan)); }

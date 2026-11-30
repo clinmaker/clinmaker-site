@@ -572,3 +572,22 @@ html { scroll-behavior: smooth; }
 /* Challenge / delivers labels: room for descenders under the gradient text, and the exact ClinMaker mark (no coloured disc) */
 .cd-head .cd-h > span { line-height: 1.2; padding-bottom: .12em; margin-bottom: -.12em; }
 .cd-h-mk { width: 30px; height: 30px; padding: 0; margin-block: -6px; margin-right: -2px; background: none; border-radius: 0; }
+
+/* Recognition: badge | citation | proof (video and the SCOPE winners page) */
+.rec-award.rec3 { grid-template-columns: clamp(160px, 16vw, 220px) minmax(0, 1fr) minmax(240px, 300px); }
+.rec-cite { margin-top: 14px; font: 600 16px/1.4 var(--display); color: var(--brand-700); }
+.rec-quote { margin: 14px 0 0; padding-left: 16px; border-left: 3px solid rgba(216,118,84,.5); font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+.rec-quote cite { display: block; margin-top: 8px; font: 500 13px/1 var(--sans); font-style: normal; color: var(--ink-muted); }
+.rec-proof { display: grid; gap: 14px; align-content: center; }
+.rec-proof-k { font: 600 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.rec-video { display: block; text-decoration: none; color: inherit; border-radius: 18px; background: #fff; border: 1px solid rgba(28,26,22,.08); box-shadow: 0 20px 40px -30px rgba(74,39,28,.55); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.rec-video:hover { transform: translateY(-2px); box-shadow: 0 26px 48px -30px rgba(74,39,28,.65); }
+.rec-thumb { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; padding: 14px 16px; color: #fff;
+  background: radial-gradient(70% 90% at 15% 0%, rgba(255,214,196,.45), transparent 60%), linear-gradient(120deg, #c9603f, #a24f73 55%, #6a46d8); }
+.rec-play { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.95); color: #b15e41; box-shadow: 0 10px 24px -8px rgba(0,0,0,.4); }
+.rec-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.rec-thumb-t { font: 600 15px/1.2 var(--display); } .rec-thumb-t small { display: block; margin-top: 3px; font: 500 12px/1.2 var(--sans); opacity: .9; }
+.rec-video-l { display: block; padding: 11px 16px; font: 600 14px/1 var(--sans); color: var(--ink); }
+.rec-link { justify-self: start; font-size: 14.5px; }
+@media (max-width: 1100px) { .rec-award.rec3 { grid-template-columns: clamp(140px, 18vw, 200px) minmax(0, 1fr); } .rec-proof { grid-column: 1 / -1; grid-template-columns: minmax(0, 300px) auto; align-items: center; } .rec-proof-k { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .rec-award.rec3 { grid-template-columns: minmax(0, 1fr); } .rec-proof { grid-template-columns: minmax(0, 1fr); } }

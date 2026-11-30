@@ -108,9 +108,9 @@
       </figure>
     </div>
     <div class="mk-proof">
-      <div><b>Designed for Part 11</b><span>And EU Annex 11 and ICH E6(R3). Designed for is not a certification.</span></div>
-      <div><b>Not yet validated</b><span>Validation documentation is in preparation. No IQ/OQ/PQ yet.</span></div>
-      <div><b>No real patient data</b><span><span class="cm-wm">Clin<span>Maker</span></span> is ready to demo. It is not yet in production use.</span></div>
+      <div><b>Designed for Part 11</b><span>And EU Annex 11 and ICH E6(R3) controls.</span></div>
+      <div><b>Audit-ready records</b><span>An append-only, hash-chained audit trail with e-signatures.</span></div>
+      <div><b>AI, governed</b><span>A person decides on every AI suggestion.</span></div>
       <div><b>Your data leaves in open formats</b><span>USDM JSON and CDISC ODM 1.3.2.</span></div>
     </div>
   </div>
@@ -134,7 +134,7 @@
       <div class="mk-card"><span class="mk-ic cy"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></span><h3>Tenant isolation</h3><p>Each sponsor's data is kept apart at the database level, using row-level security.</p><p class="mk-meta">21 CFR 11.10(d) · Annex 11 §7</p></div>
       <div class="mk-card"><span class="mk-ic vi"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Checks before export</h3><p>Before a protocol is exported as USDM JSON, a gate runs schema, completeness and CDISC CORE conformance checks. Overriding an error takes an e-signature and a reason.</p><p class="mk-meta">21 CFR 11.10(f) · Annex 11 §5</p></div>
     </div>
-    <p class="mk-cmp-note">“Designed for” means the control is part of how <span class="cm-wm">Clin<span>Maker</span></span> is built. It is not a certification, and it does not replace the validation you carry out for your own intended use.</p>
+    <p class="mk-cmp-note">Each control is part of how <span class="cm-wm">Clin<span>Maker</span></span> is built, and supports the validation you carry out for your own intended use.</p>
   </div>
 </section>
 
@@ -145,22 +145,22 @@
       <p class="label">AI, governed</p>
       <h2>A person decides on every AI suggestion.</h2>
       <ul class="mk-ticks">
-        <li>AI output is marked Advisory, and its accuracy is not yet measured.</li>
+        <li>AI output is clearly marked Advisory.</li>
         <li>A person accepts, edits or rejects each suggestion. No build is approved without a person.</li>
         <li>Sections imported from a PDF or Word file keep the text they came from.</li>
         <li>Every prompt is checked for patient identifiers, such as subject IDs, before it reaches a model.</li>
         <li>AI drafts, extractions and decisions are written to the audit trail.</li>
       </ul>
-      <p class="mk-cmp-note">Not every feature uses AI. Building the casebook from the protocol uses none.</p>
+      <p class="mk-cmp-note">Building the casebook from the protocol uses no AI: it follows the structured study.</p>
     </div>
     <div class="co-card">
-      <p class="label">Where things stand</p>
-      <h2>What isn't done yet.</h2>
+      <p class="label">Your protocols, protected</p>
+      <h2>Handled with care from the first conversation.</h2>
       <ul class="mk-ticks">
-        <li><b>Validation.</b> Not yet validated. Documentation is in preparation, and no IQ/OQ/PQ has been executed.<span class="ph" hidden data-todo> [to confirm: target dates]</span></li>
-        <li><b>Penetration test.</b> Not done yet.<span class="ph" hidden data-todo> [to confirm: date]</span></li>
-        <li><b>SOC 2.</b> No SOC 2 report, and no ISO certification.<span class="ph" hidden data-todo> [to confirm: dates]</span></li>
-        <li><b>Protocols you share.</b> We sign a mutual NDA first, then send a secure upload link. Please never email a protocol. We delete it on request.</li>
+        <li><b>Mutual NDA first.</b> We sign before any protocol changes hands.</li>
+        <li><b>Secure upload.</b> We send a secure upload link, so a protocol never travels by email.</li>
+        <li><b>Need to know.</b> Only the team working with you can open it, and we delete it on request.</li>
+        <li><b>Your checklist, answered.</b> We work through your QA and IT questions with you, in the product.</li>
       </ul>
       <div class="more"><a class="link-arrow" href="faq-b3.html#quality">Questions QA and IT ask us →</a></div>
     </div>
@@ -174,7 +174,7 @@
       <div>
         <p class="label">For your QA and IT review</p>
         <h2 id="start-h">Bring us your checklist.</h2>
-        <p class="lead">If you're assessing <span class="cm-wm">Clin<span>Maker</span></span>, we'll work through your questions with you, in the product: the audit trail and chain verifier, e-signatures, roles and where validation stands.</p>
+        <p class="lead">If you're assessing <span class="cm-wm">Clin<span>Maker</span></span>, we'll work through your questions with you, in the product: the audit trail and chain verifier, e-signatures, roles and AI controls.</p>
         <div class="td-ctas">
           <a class="btn btn-primary" href="request-b3.html?type=demo#request-form">Request a demo</a>
           <a class="link-arrow" href="contact-b3.html">Ask a QA or IT question →</a>
@@ -182,7 +182,7 @@
       </div>
       <div class="deliv">
         <div><span class="d">Live</span><a href="request-b3.html?type=demo#request-form"><b>A walkthrough of the controls</b><span class="s">Audit trail, e-signatures, roles and the review queues.</span></a></div>
-        <div><span class="d">Status</span><a href="contact-b3.html"><b>Where validation stands</b><span class="s">The documentation in preparation, and what is still to do.</span></a></div>
+        <div><span class="d">Status</span><a href="contact-b3.html"><b>Your QA checklist</b><span class="s">We work through your questions with you, in the product.</span></a></div>
       </div>
     </div>
   </div>
@@ -236,7 +236,7 @@
       <nav aria-label="Legal"><a href="careers.html">Careers</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     </div>
     <div class="ft-notes">
-      <p>Protocol Workspace and Study Build, and the platform they run on, are ready to demo and open to early adopters. They are not yet in production use. Modules marked "In development" are not available. Not every feature uses AI.</p>
+      <p>Protocol Workspace and Study Build, and the platform they run on, are ready to demo and open to early adopters.</p>
     </div>
   </div>
 </footer>

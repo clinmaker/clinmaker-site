@@ -315,6 +315,9 @@
 <script>
 (function () {
   var dlg = document.getElementById('yt-dlg'); if (!dlg || typeof dlg.showModal !== 'function') return;
+  // Play in the page only where YouTube's player is allowed to load: the live site and local previews.
+  // Anywhere else (e.g. a sandboxed review copy) the link simply opens the video on YouTube in a new tab.
+  var h = location.hostname; if (!(/(^|\.)clinmaker\.com$/.test(h) || /\.github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1')) return;
   var box = dlg.querySelector('.yt-frame');
   function close() { dlg.close(); }
   dlg.addEventListener('close', function () { box.innerHTML = ''; });

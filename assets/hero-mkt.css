@@ -428,3 +428,11 @@ main > .section.flush-top { padding-top: 0; }
 /* Menus stay shut on a freshly loaded page until the pointer leaves the menu bar */
 .nav-hold .site-header .nav-item:not(.open):hover .dropdown { opacity: 0; visibility: hidden; transform: translateY(-8px); }
 .nav-hold .site-header .nav-item:not(.open):hover .nav-trigger svg { transform: none; }
+/* No menu carried across page changes: menus close instantly on a choice, and the old header
+   (with any open menu) is not faded over the new page during the page transition */
+.nav-hold .site-header .dropdown { transition: none !important; }
+::view-transition-old(site-header) { animation: none; opacity: 0; }
+::view-transition-new(site-header) { animation: none; opacity: 1; }
+/* Page change: the old page fades out first, then the new one fades in, so the two never overlap */
+::view-transition-old(root) { animation: vt-out .14s ease both; }
+::view-transition-new(root) { animation: vt-in .32s var(--ease) .12s both; }

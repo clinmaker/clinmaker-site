@@ -251,3 +251,28 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .ft-top.ft-3 .ft-col a { font-size: 14.5px; line-height: 1.35; }
 .site-footer .ft-legal { margin-top: 32px; padding-top: 16px; }
 .site-footer .ft-notes { margin-top: 12px; }
+
+/* ───── Slim footer: only what the top nav doesn't carry (contact, Connect, careers, legal) ───── */
+.site-footer.ft-slim { padding-block: clamp(36px, 4vw, 48px) 22px; }
+.ft-band { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px 48px; flex-wrap: wrap; }
+.ft-connect h4 { font: 500 11.5px/1 var(--sans); color: var(--ink-muted); margin: 0 0 12px; }
+.ft-connect ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.ft-connect a { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 9px 11px; border-radius: 999px; background: #fff; border: 1px solid rgba(28,26,22,.1);
+  color: var(--ink); font: 500 14px/1 var(--sans); text-decoration: none; transition: border-color .2s ease, color .2s ease, transform .2s ease; }
+.ft-connect a:hover { border-color: rgba(216,118,84,.45); color: var(--brand-700); transform: translateY(-1px); }
+.ft-connect svg { width: 16px; height: 16px; flex: none; }
+.ft-connect a[data-social="linkedin"] svg { color: #0a66c2; }
+.ft-slim .ft-legal { margin-top: 28px; padding-top: 16px; }
+.ft-slim .ft-legal nav a { color: var(--ink-muted); }
+@media (max-width: 560px) { .ft-band { flex-direction: column; } }
+
+/* Footer with the three menus: brand | Platform | Resources | About Us | Connect */
+.ft-top.ft-4 { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, .8fr)) minmax(0, .7fr); gap: 24px 28px; align-items: start; }
+.ft-top.ft-4 .ft-col h4, .ft-top.ft-4 .ft-connect h4 { font: 500 11.5px/1 var(--sans); color: var(--ink-muted); margin: 0 0 12px; }
+.ft-top.ft-4 .ft-col ul { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; }
+.ft-top.ft-4 .ft-col li { line-height: 1.3; }
+.ft-top.ft-4 .ft-col a { font-size: 14.5px; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.ft-top.ft-4 .ft-col a:hover { color: var(--brand-700); }
+.ft-top.ft-4 .ft-connect ul { flex-direction: column; align-items: flex-start; gap: 8px; }
+@media (max-width: 980px) { .ft-top.ft-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-top.ft-4 .ft-brand { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .ft-top.ft-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ft-top.ft-4 .ft-connect ul { flex-direction: row; } }

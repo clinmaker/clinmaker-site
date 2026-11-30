@@ -424,3 +424,7 @@ main > .section.flush-top { padding-top: 0; }
 .val-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.58; color: var(--ink-2); }
 @media (max-width: 1100px) { .vals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .vals-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Menus stay shut on a freshly loaded page until the pointer leaves the menu bar */
+.nav-hold .site-header .nav-item:not(.open):hover .dropdown { opacity: 0; visibility: hidden; transform: translateY(-8px); }
+.nav-hold .site-header .nav-item:not(.open):hover .nav-trigger svg { transform: none; }

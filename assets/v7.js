@@ -39,6 +39,22 @@
   doc.addEventListener('click', function () { closeAll(null); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
 
+  /* A new page loads under a resting cursor: keep hover menus shut until the pointer leaves the menu bar,
+     and close everything as soon as a menu link is chosen */
+  var bar = doc.querySelector('.nav-menu'), root = doc.documentElement;
+  if (bar) {
+    root.classList.add('nav-hold');
+    var release = function () { root.classList.remove('nav-hold'); };
+    bar.addEventListener('pointerleave', release);
+    doc.addEventListener('pointermove', function (e) { if (!bar.contains(e.target)) release(); });
+    each('.dd-link, .mobile-nav a', function (a) {
+      a.addEventListener('click', function () {
+        root.classList.add('nav-hold'); closeAll(null);
+        if (header) { header.classList.remove('menu-open'); if (toggle) toggle.setAttribute('aria-expanded', 'false'); }
+      });
+    });
+  }
+
   /* Mark the current page in the navigation */
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   each('.nav-link, .dd-link', function (a) {

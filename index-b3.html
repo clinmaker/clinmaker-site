@@ -319,7 +319,7 @@
   // Anywhere else (e.g. a sandboxed review copy) the link simply opens the video on YouTube in a new tab.
   var h = location.hostname; if (!(/(^|\.)clinmaker\.com$/.test(h) || /\.github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1')) return;
   var box = dlg.querySelector('.yt-frame');
-  function close() { dlg.close(); }
+  function close() { dlg.close(); box.innerHTML = ''; }
   dlg.addEventListener('close', function () { box.innerHTML = ''; });
   dlg.querySelector('.yt-close').addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });

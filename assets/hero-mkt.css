@@ -380,3 +380,23 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .pmx .pm-card { grid-template-columns: auto minmax(0, 1fr); }
 .pmx .pmx-cap { justify-content: center; text-align: center; }
 .pmx .pmx-stages::before { background: linear-gradient(90deg, var(--brand-500), #8a55d8 55%, var(--cyan)); }
+
+/* ───── Review fixes (30 Nov 2026) ───── */
+/* Centred heroes everywhere except the home page */
+.mk-hero .lead { margin-inline: auto; max-width: 40em; }
+.mk-hero .hero-ctas, .mk-hero .chips { justify-content: center; }
+.mk-hero .page-hero-grid { display: block; }
+.mk-hero h1 { margin-inline: auto; }
+/* Even rhythm between sections: no doubled 112px + 112px gaps */
+main > .section { padding-block: clamp(56px, 6.5vw, 88px); }
+main > .section.flush-top { padding-top: 0; }
+#posts .mk-posts { margin-top: 0; } #posts { padding-top: clamp(32px, 4vw, 48px); }
+/* FAQ questions keep their words together */
+.mk-faq summary { display: block; position: relative; padding-right: 36px; }
+.mk-faq summary::after { position: absolute; right: 0; top: 20px; }
+/* Nothing smaller than 12px */
+.actor, .chip { font-size: 12px; }
+.uc3-card .tag, .xcard .tag, .uc-tags span, .xr-tags span { font-size: 12px; }
+.signers span, .signer span, .sig span { font-size: 12.5px; }
+.who span { font-size: 12px; }
+.sig .r { font-size: 12.5px; }

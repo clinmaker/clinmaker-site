@@ -276,3 +276,14 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .ft-top.ft-4 .ft-connect ul { flex-direction: column; align-items: flex-start; gap: 8px; }
 @media (max-width: 980px) { .ft-top.ft-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-top.ft-4 .ft-brand { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .ft-top.ft-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ft-top.ft-4 .ft-connect ul { flex-direction: row; } }
+
+/* Leadership team: name cards without headshots, with a LinkedIn link */
+#founders .person { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 32px); border-radius: 24px; background: #fff; border: 1px solid rgba(28,26,22,.07); box-shadow: 0 30px 60px -50px rgba(74,39,28,.5); }
+#founders .person h3 { margin-top: 0; font: 600 clamp(1.35rem, 1.9vw, 1.6rem)/1.15 var(--display); letter-spacing: -0.022em; }
+#founders .person .role { margin-top: 6px; font: 600 13.5px/1.3 var(--sans); color: var(--brand-600); }
+#founders .person p.bio { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); flex: 1; }
+#founders .person .li { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 8px 14px 8px 11px; border: 1px solid rgba(28,26,22,.12); border-radius: 999px; background: #fff;
+  font: 500 14px/1 var(--sans); color: var(--ink); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+#founders .person .li:hover { border-color: #0a66c2; transform: translateY(-1px); }
+#founders .person .li svg { width: 15px; height: 15px; color: #0a66c2; }
+#founders .person .li[hidden] { display: none; }

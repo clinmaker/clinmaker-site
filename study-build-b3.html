@@ -110,7 +110,7 @@
 
     <div class="mk-show">
       <figure class="mk-shot">
-        <img src="assets/screens/mk/sb-full.webp?v=1" width="2400" height="1043" fetchpriority="high" alt="Study Build: build v1.0 for Medidata Rave on CDASH 2.0 and SDTM 3.4, the schedule of activities with forms placed on visits, with eleven CDASH forms placed on five visits.">
+        <img src="assets/screens/mk/sb-full.webp?v=1" width="2400" height="1043" fetchpriority="high" alt="Study Build: build v1.0 for Medidata Rave on CDASHIG 2.0 and SDTMIG 3.4, the schedule of activities with forms placed on visits, with eleven CDASH forms placed on five visits.">
         <span class="mk-pin" style="left:38%;top:14%"><i></i>Protocol, CDASH and SDTM versions pinned</span>
         <span class="mk-pin cy" style="right:4%;top:24%"><i></i>Every form placed on its visits</span>
         <span class="mk-pin vi" style="left:34%;top:58%"><i></i>Standard CDASH forms, SDTM-ready</span>
@@ -119,8 +119,8 @@
 
     <div class="mk-proof">
       <div><b>Starts from the protocol</b><span>Create the build from the structured study.</span></div>
-      <div><b>Standards built in</b><span>CDASH forms with SDTM targets on every field.</span></div>
-      <div><b>Your EDC</b><span>Medidata Rave ALS, Veeva Vault SDS or CDISC ODM.</span></div>
+      <div><b>Standards built in</b><span>CDASH forms with the SDTM target CDASHIG defines for each field.</span></div>
+      <div><b>Your EDC</b><span>Medidata Rave ALS, a Veeva EDC design specification (SDS) or CDISC ODM.</span></div>
       <div><b>Keeps up with change</b><span>The build flags itself when the protocol moves on.</span></div>
     </div>
   </div>
@@ -151,7 +151,7 @@
           <p class="mk-who">Standards built in</p>
           <h3>Standard forms, with SDTM targets already mapped.</h3>
           <p>Pick forms from a CDASH library. Every field carries its CDASH variable and SDTM target, so the downstream mapping is designed in from the first form, not worked out after the data arrives.</p>
-          <ul class="mk-ticks"><li>CDASH form library</li><li>SDTM variable and dataset on every field</li><li>Lineage from each field back to its source</li></ul>
+          <ul class="mk-ticks"><li>CDASH form library</li><li>SDTM variable and dataset, where CDASHIG defines one</li><li>Lineage from each field back to its source</li></ul>
         </div>
         <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-2b.webp?v=4" width="1600" height="1200" loading="lazy" alt="The Adverse Events eCRF, each field with its CDASH and SDTM variable."></figure>
       </li>
@@ -168,10 +168,10 @@
         <div class="mk-otx">
           <p class="mk-who">Protocol changes</p>
           <h3>When the protocol changes, the build knows.</h3>
-          <p>A build linked to the study flags itself as out of date when the protocol moves on. An amendment opens a new draft of the build, the approved one stays as it is, and every build is validated before export.</p>
-          <ul class="mk-ticks"><li>Out-of-date flag against the protocol</li><li>A new draft per amendment</li><li>Validated before export to Rave, Vault or ODM</li></ul>
+          <p>A build linked to the study flags itself as out of date when the protocol moves on. For an amendment, your team opens a new draft from the approved build in one step, and the approved one stays as it is. Every build is checked against 36 configuration tests and signed off before its final export.</p>
+          <ul class="mk-ticks"><li>Out-of-date flag against the protocol</li><li>A new draft per amendment, in one step</li><li>Checked and signed off before final export to Rave, Veeva EDC or ODM</li></ul>
         </div>
-        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-5.webp?v=4" width="1600" height="1200" loading="lazy" alt="Build validation before export."></figure>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-5.webp?v=4" width="1600" height="1200" loading="lazy" alt="Build checks before export."></figure>
       </li>
     </ol>
   </div>
@@ -190,10 +190,10 @@
     <div class="mk-cmp" style="--cols:2" role="table" aria-label="A specification-based build compared with a ClinMaker build">
       <div class="mk-row hd" role="row"><span role="columnheader"></span><span role="columnheader">A build from a specification</span><span class="cm" role="columnheader">A <span class="cm-wm">Clin<span>Maker</span></span> build</span></div>
       <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Starting point</span><span data-h="Specification" role="cell">A PDF protocol and a separate build specification.</span><span class="cm" data-h="ClinMaker" role="cell">The approved, structured study.</span></div>
-      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Forms</span><span data-h="Specification" role="cell">Designed from scratch, or copied from the last study.</span><span class="cm" data-h="ClinMaker" role="cell">CDASH library forms with SDTM targets on every field.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Forms</span><span data-h="Specification" role="cell">Designed from scratch, or copied from the last study.</span><span class="cm" data-h="ClinMaker" role="cell">CDASH library forms with the SDTM targets CDASHIG defines.</span></div>
       <div class="mk-row" role="row"><span class="mk-k" role="rowheader">SDTM mapping</span><span data-h="Specification" role="cell">Worked out after the data arrives.</span><span class="cm" data-h="ClinMaker" role="cell">Designed in from the first form.</span></div>
-      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Amendments</span><span data-h="Specification" role="cell">Found by re-reading the protocol.</span><span class="cm" data-h="ClinMaker" role="cell">The build flags itself out of date, and a new draft opens.</span></div>
-      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Handoff to the EDC</span><span data-h="Specification" role="cell">Re-keyed into the EDC designer.</span><span class="cm" data-h="ClinMaker" role="cell">Exported as Rave ALS, Vault SDS or CDISC ODM.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Amendments</span><span data-h="Specification" role="cell">Found by re-reading the protocol.</span><span class="cm" data-h="ClinMaker" role="cell">The build flags itself out of date, and your team opens a new draft in one step.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Handoff to the EDC</span><span data-h="Specification" role="cell">Re-keyed into the EDC designer.</span><span class="cm" data-h="ClinMaker" role="cell">Exported as Rave ALS, a Veeva EDC SDS or CDISC ODM.</span></div>
     </div>
     <p class="mk-cmp-note">The comparison describes typical ways of working. Individual processes vary.</p>
   </div>

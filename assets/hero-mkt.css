@@ -436,3 +436,12 @@ main > .section.flush-top { padding-top: 0; }
 /* Page change: the old page fades out first, then the new one fades in, so the two never overlap */
 ::view-transition-old(root) { animation: vt-out .14s ease both; }
 ::view-transition-new(root) { animation: vt-in .32s var(--ease) .12s both; }
+
+/* Section rhythm (4 Dec 2026): sections alternate tone so each one visibly starts.
+   Warm hero → plain → cool → warm call to action. */
+.bg-plain { background: #fbf8f6; border-top: 1px solid rgba(28,26,22,.05); border-bottom: 1px solid rgba(28,26,22,.05); }
+.mesh-cool, .section.alt { background:
+    radial-gradient(55% 70% at 6% 10%, rgba(185,223,231,.95), rgba(185,223,231,0) 70%),
+    radial-gradient(45% 60% at 94% 14%, rgba(220,239,243,.95), rgba(220,239,243,0) 70%),
+    radial-gradient(50% 60% at 85% 92%, rgba(216,204,246,.55), rgba(216,204,246,0) 70%),
+    linear-gradient(180deg, #eef6f7, #f2f6f6); }

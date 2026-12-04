@@ -619,3 +619,9 @@ html { scroll-behavior: smooth; }
   .hb3 .hero-award { justify-self: center; margin-top: 18px; }
 }
 @media (max-width: 720px) { .hb3 .hero-award img { width: 84px; } }
+
+/* Column headers (4 Dec 2026): "Your challenge" and "ClinMaker delivers" sit a clear step above the tile
+   headings under them (those run clamp(1.1rem, 1.46vw, 1.35rem)). */
+.cd-head .cd-h { font-size: clamp(1.45rem, 2.1vw, 1.95rem); letter-spacing: -0.02em; gap: 12px; padding-bottom: 16px; }
+.cd-head .cd-h-ic { width: 26px; height: 26px; padding: 6px; margin-block: -8px; }
+.cd-head .cd-h-mk { width: 38px; height: 38px; margin-block: -8px; }

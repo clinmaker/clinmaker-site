@@ -23,7 +23,7 @@
     animation: s-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%;
   }
 
-  /* ── 3. The statistics rise one after another (the numbers count up: hero-b3.js) ── */
+  /* ── 3. The statistics rise one after another (the numbers count up: home.js) ── */
   #gap .stat { animation: s-rise linear both; animation-timeline: view(); }
   #gap .stat:nth-child(1) { animation-range: entry 0% cover 28%; }
   #gap .stat:nth-child(2) { animation-range: entry 10% cover 34%; }

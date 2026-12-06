@@ -40,7 +40,7 @@
 .hb3 h1 .nw { font-style: normal; white-space: nowrap; }
 
 /* ───── The hero graphic: one protocol at the centre, every team's work drawn from it ─────
-   hero-b3.js draws the lines from the protocol to each card; solid while it is ready, dashed while it is coming. */
+   home.js draws the lines from the protocol to each card; solid while it is ready, dashed while it is coming. */
 .hub { grid-area: tb; position: relative; margin: clamp(24px, 2.8vw, 40px) 0 0; height: clamp(320px, calc(100vh - 395px), 560px);
   display: grid; grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 330px) minmax(0, 1fr); column-gap: clamp(56px, 7vw, 128px); align-items: center;
   padding: clamp(14px, 2vw, 32px) clamp(20px, 3vw, 48px); border-radius: var(--r-card); isolation: isolate;
@@ -97,7 +97,7 @@
 .hd-secs li span { margin-right: 8px; font: 500 11px/1 var(--mono); color: var(--brand-600); }
 .hd-foot { margin: 12px 0 0; font-size: 12.5px; font-weight: 600; color: var(--brand-700); }
 
-/* The lines (drawn by hero-b3.js) */
+/* The lines (drawn by home.js) */
 .hub-lines .hl { fill: none; stroke-width: 1.5; }
 .hub-lines .hl.now.l { stroke: var(--brand-400); }
 .hub-lines .hl.now.r { stroke: var(--cyan); stroke-opacity: .75; }
@@ -141,7 +141,7 @@
 @media (max-width: 720px) { .hub-l { grid-template-columns: minmax(0, 1fr); } }
 
 /* ───── The protocol card turns from unstructured text into a structured study ─────
-   hero-b3.js cycles .is-raw (the draft document) and .is-marking (phrases tagged with their ICH M11 section).
+   home.js cycles .is-raw (the draft document) and .is-marking (phrases tagged with their ICH M11 section).
    Without the script, or with reduced motion, the card simply shows the structured study. */
 .hd-swap { display: grid; }
 .hd-swap > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 9px; transition: opacity .5s ease, transform .6s var(--ease); }
@@ -223,7 +223,7 @@
 @media (max-width: 1199px) and (min-width: 901px) { .hub-std .std.x { display: none; } .hub-docs .hl-t { display: none; } }
 @media (max-width: 900px) { .hub-docs .hl-chips { margin-left: 0; flex-wrap: wrap; } }
 
-/* ───── The two layers as curved bands around the protocol (drawn by hero-b3.js); rows only on small screens ───── */
+/* ───── The two layers as curved bands around the protocol (drawn by home.js); rows only on small screens ───── */
 @media (min-width: 901px) {
   .hub { grid-template-rows: minmax(0, 1fr); }
   .hub-layer { display: none; }

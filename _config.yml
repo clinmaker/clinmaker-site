@@ -1,0 +1,38 @@
+# GitHub Pages builds this site with Jekyll.
+# The designed pages (index.html, platform.html and so on) have no front matter, so Jekyll copies them unchanged.
+# Only blog posts (_blog), news items (_news), blog.html, news.html and sitemap.xml are built from templates.
+# Posts and news are edited in Pages CMS (see .pages.yml).
+
+title: ClinMaker
+url: https://clinmaker.com
+timezone: America/New_York
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+collections:
+  blog:
+    output: true
+    permalink: /blog-:name.html
+  news:
+    output: true
+    permalink: /news-:name.html
+
+defaults:
+  - scope: { type: blog }
+    values: { layout: article, section: Blog, section_url: blog.html }
+  - scope: { type: news }
+    values: { layout: article, section: News, section_url: news.html }
+
+exclude:
+  - press
+  - "*.pdf"
+  - .githooks
+  - .github
+  - .claude
+  - .pages.yml
+  - README.md
+  - Gemfile
+  - Gemfile.lock

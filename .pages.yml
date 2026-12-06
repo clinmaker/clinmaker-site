@@ -1,0 +1,146 @@
+# Pages CMS (app.pagescms.org): the browser editor for the Blog and News.
+# Saving an entry commits it to main, and GitHub Pages publishes it to clinmaker.com in about a minute.
+# This repository is public: write and approve drafts elsewhere, and paste them in only when ready to publish.
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: _blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Shown on the post and on the Blog page. Also sets the page address, so choose it before the first save.
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options: { format: "yyyy-MM-dd" }
+        description: The newest post is shown first, and large, on the Blog page.
+      - name: category
+        label: Category
+        type: select
+        default: From the founders
+        options:
+          values: [From the founders, Product, Standards, Industry]
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        options: { maxlength: 300 }
+        description: One or two sentences under the title, and the preview text on LinkedIn, X and Google.
+      - name: card_summary
+        label: Blog page summary (optional)
+        type: text
+        options: { maxlength: 300 }
+        description: Only if the Blog page card should say something different from the summary.
+      - name: cover
+        label: Cover image
+        type: image
+        options: { extensions: [webp, jpg, jpeg, png] }
+        description: Wide image, ideally 2400 × 1350 pixels (16:9). Also used when the post is shared.
+      - name: cover_alt
+        label: Cover image description
+        type: string
+        description: What the image shows, for screen readers.
+      - name: authors
+        label: Authors
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: sunish, label: Sunish Raj }
+            - { value: matthew, label: Matthew Marshall }
+            - { value: kamal, label: Kamal Chadha }
+      - name: published
+        label: Show on the site
+        type: boolean
+        default: true
+        description: Switch off to take a post down without deleting it.
+      - name: body
+        label: Post
+        type: rich-text
+        description: Use Heading 2 for section titles. Write ClinMaker as plain text; the site shows it as the wordmark.
+
+  - name: news
+    label: News
+    type: collection
+    path: _news
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Also sets the page address, so choose it before the first save.
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options: { format: "yyyy-MM-dd" }
+      - name: date_display
+        label: Date as shown (optional)
+        type: string
+        description: Only to show something other than the full date, for example just the year.
+      - name: category
+        label: Type
+        type: select
+        default: Press release
+        options:
+          values: [Press release, Announcement, Recognition, In the news]
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        options: { maxlength: 300 }
+        description: Shown on the News page, and as the preview when shared.
+      - name: external_url
+        label: Link to another site (optional)
+        type: string
+        description: For coverage or awards on another website. The News card links there, and the text below isn't used.
+      - name: external_label
+        label: Link text (optional)
+        type: string
+        description: For example "Read the article on Fierce Biotech". An arrow is added.
+      - name: cover
+        label: Image (optional)
+        type: image
+        options: { extensions: [webp, jpg, jpeg, png] }
+        description: Shown small on the News card and large on the page. Without one, the ClinMaker mark is used.
+      - name: cover_alt
+        label: Image description
+        type: string
+      - name: authors
+        label: Authors (optional)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: sunish, label: Sunish Raj }
+            - { value: matthew, label: Matthew Marshall }
+            - { value: kamal, label: Kamal Chadha }
+      - name: published
+        label: Show on the site
+        type: boolean
+        default: true
+        description: Switch off to take an item down without deleting it.
+      - name: body
+        label: Text
+        type: rich-text

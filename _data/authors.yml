@@ -1,0 +1,17 @@
+# People who can be named as authors on blog posts and news items.
+# The editor offers these by their key (sunish, matthew, kamal).
+sunish:
+  name: Sunish Raj
+  role: Founder & CEO
+  initials: SR
+  linkedin: https://www.linkedin.com/in/sunishrajan
+matthew:
+  name: Matthew Marshall
+  role: Co-Founder & COO
+  initials: MM
+  linkedin: https://www.linkedin.com/in/matthew-marshall-a66865173/
+kamal:
+  name: Kamal Chadha
+  role: Co-Founder & CTO
+  initials: KC
+  linkedin: https://www.linkedin.com/in/kamal-chadha-04a556450/

@@ -1,3 +1,6 @@
+---
+# Built by Jekyll: the post list comes from _blog (edited in Pages CMS).
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,7 +108,13 @@
 <section class="section flush-top" id="posts" aria-label="Posts">
   <div class="wrap">
     <div class="mk-posts">
-      <a class="mk-post feat" href="blog-why-we-built-clinmaker.html"><img src="assets/blog/why-we-built-clinmaker.webp?v=1" width="2400" height="1350" alt="One study scattered across documents and spreadsheets, compared with the same study built once on one metadata spine."><div class="tx"><p class="mk-meta">From the founders · Dec 4, 2026 · 3 min read</p><h3>Why we built <span class="cm-wm">Clin<span>Maker</span></span></h3><p>Every clinical trial begins with a protocol, and almost every trial then rebuilds it. The problem we kept living with, why we decided to build it, and what we are trying to achieve.</p><span class="more">Read the post →</span></div></a>
+{%- assign wm = '<span class="cm-wm">Clin<span>Maker</span></span>' -%}
+{%- assign posts = site.blog | sort: 'date' | reverse -%}
+{%- for post in posts -%}
+{%- assign words = post.content | strip_html | number_of_words -%}{%- assign mins = words | plus: 199 | divided_by: 200 -%}{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+{%- assign blurb = post.card_summary | default: post.summary -%}
+      <a class="mk-post{% if forloop.first and post.cover %} feat{% endif %}" href="{{ post.url | remove_first: '/' }}">{% if post.cover %}<img src="{{ post.cover | prepend: '/' | replace: '//', '/' }}" alt="{{ post.cover_alt | escape }}" loading="lazy">{% else %}<div class="cover c2"><img src="assets/logo-mark.png" width="120" height="120" alt=""></div>{% endif %}<div class="tx"><p class="mk-meta">{{ post.category | default: 'Blog' | escape }} · {{ post.date | date: "%b %-d, %Y" }} · {{ mins }} min read</p><h3>{{ post.title | escape | replace: 'ClinMaker', wm }}</h3><p>{{ blurb | escape | replace: 'ClinMaker', wm }}</p><span class="more">Read the post →</span></div></a>
+{%- endfor %}
     </div>
   </div>
 </section>

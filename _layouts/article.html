@@ -9,7 +9,7 @@
 {%- if page.cover -%}
   {%- if page.cover contains '://' -%}{%- assign cover_src = page.cover -%}{%- assign cover_abs = page.cover -%}
   {%- else -%}{%- assign cover_src = page.cover | prepend: '/' | replace: '//', '/' -%}{%- assign cover_abs = cover_src | prepend: site.url -%}{%- endif -%}
-{%- else -%}{%- assign cover_abs = site.url | append: '/assets/logo-lockup-tagline.png' -%}{%- endif -%}
+{%- else -%}{%- assign cover_abs = site.url | append: '/assets/og/clinmaker-share.jpg' -%}{%- endif -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign mins = words | plus: 199 | divided_by: 200 -%}{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
 {%- assign names = '' | split: '' -%}
@@ -27,6 +27,7 @@
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.summary | strip_newlines | escape }}">
   <meta property="og:image" content="{{ cover_abs }}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="{{ abs_url }}">
   <link rel="canonical" href="{{ abs_url }}">
   <meta property="og:type" content="article">

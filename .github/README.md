@@ -2,10 +2,15 @@
 
 The ClinMaker marketing site: static HTML, CSS and JavaScript, published by GitHub Pages from `main`.
 
+## Blog and News
+
+Blog posts (`_blog/`) and news items (`_news/`) are Markdown files edited in [Pages CMS](https://app.pagescms.org) (configured in `.pages.yml`). GitHub Pages builds them with Jekyll into `_layouts/article.html`, and lists them on `blog.html` and `news.html`; `sitemap.xml` updates itself. The designed pages have no front matter, so Jekyll copies them unchanged.
+
+This repository is public: write and approve drafts elsewhere, and only add them here when they are ready to publish.
+
 ## Branches
 
 - **`main`** is the live site at clinmaker.com. Whatever is on `main` is published.
-- **`site-v6`** holds the v7 redesign. It replaces the live site in one cutover once the design is final.
 
 ## Preview locally
 

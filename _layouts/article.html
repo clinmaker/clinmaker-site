@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{%- comment -%}
+  One page layout for blog posts (_blog) and news items (_news), written in Pages CMS.
+  Front matter: title, date, category, summary, cover, cover_alt, authors (keys from _data/authors.yml),
+  and for news only: external_url (the card links out instead) and date_display (shown instead of the date).
+{%- endcomment -%}
+{%- assign wm = '<span class="cm-wm">Clin<span>Maker</span></span>' -%}
+{%- assign abs_url = page.url | prepend: site.url -%}
+{%- if page.cover -%}
+  {%- if page.cover contains '://' -%}{%- assign cover_src = page.cover -%}{%- assign cover_abs = page.cover -%}
+  {%- else -%}{%- assign cover_src = page.cover | prepend: '/' | replace: '//', '/' -%}{%- assign cover_abs = cover_src | prepend: site.url -%}{%- endif -%}
+{%- else -%}{%- assign cover_abs = site.url | append: '/assets/logo-lockup-tagline.png' -%}{%- endif -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | plus: 199 | divided_by: 200 -%}{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+{%- assign names = '' | split: '' -%}
+{%- for key in page.authors -%}{%- assign a = site.data.authors[key] -%}{%- if a -%}{%- assign names = names | push: a.name -%}{%- endif -%}{%- endfor -%}
+{%- if names.size > 2 -%}{%- assign last = names | last -%}{%- assign firsts = names | pop | join: ', ' -%}{%- assign byline = firsts | append: ' and ' | append: last -%}
+{%- else -%}{%- assign byline = names | join: ' and ' -%}{%- endif -%}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("nav-hold")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page.title | escape }} · ClinMaker</title>
+  <meta name="description" content="{{ page.summary | strip_newlines | escape }}">
+  <meta name="theme-color" content="#fbf3ee">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.summary | strip_newlines | escape }}">
+  <meta property="og:image" content="{{ cover_abs }}">
+  <meta property="og:url" content="{{ abs_url }}">
+  <link rel="canonical" href="{{ abs_url }}">
+  <meta property="og:type" content="article">
+  {%- if page.external_url %}
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ page.external_url }}">
+  {%- endif %}
+{% include head-assets.html %}
+</head>
+<body>
+{% include header.html %}
+
+<main id="main">
+<section class="bp-head" aria-labelledby="pg-h">
+  <div class="wrap bp-wide">
+    <p class="crumbs"><a href="./">Home</a><span>/</span><a href="{{ page.section_url }}">{{ page.section }}</a></p>
+    <div class="bp-col">
+      {% if page.category %}<p class="bp-cat">{{ page.category | escape }}</p>{% endif %}
+      <h1 id="pg-h">{{ page.title | escape | replace: 'ClinMaker', wm }}</h1>
+      {% if page.summary %}<p class="bp-dek">{{ page.summary | escape | replace: 'ClinMaker', wm }}</p>{% endif %}
+      <div class="bp-meta"><span class="bp-by">{% if byline != '' %}<b>{{ byline }}</b>{% endif %}<span>{% if page.date_display %}{{ page.date_display }}{% else %}{{ page.date | date: "%b %-d, %Y" }}{% endif %} · {{ mins }} min read</span></span>{% include share.html %}</div>
+    </div>
+    {% if cover_src %}<figure class="bp-cover"><img src="{{ cover_src }}" fetchpriority="high" alt="{{ page.cover_alt | escape }}"></figure>{% endif %}
+  </div>
+</section>
+<section class="bp-body" aria-label="Article">
+  <div class="wrap bp-wide">
+    <article class="bp-col bp-article">
+{{ content }}
+      {% if byline != '' %}<p class="bp-sign">— {{ byline }}</p>{% endif %}
+    </article>
+    {% if names.size > 0 %}<div class="bp-col"><aside class="bp-authors" aria-label="About the authors"><h2>About the author{% if names.size > 1 %}s{% endif %}</h2><ul>{% for key in page.authors %}{% assign a = site.data.authors[key] %}{% if a %}<li><span class="bp-av">{{ a.initials }}</span><div><b>{{ a.name }}</b><span>{{ a.role | escape }}</span></div>{% if a.linkedin %}<a href="{{ a.linkedin }}" target="_blank" rel="noopener" aria-label="{{ a.name }} on LinkedIn">{% include li-icon.html %}</a>{% endif %}</li>{% endif %}{% endfor %}</ul><p>{% if names.size > 2 %}Three founders with 50+ years in clinical data management, statistical programming and clinical operations. {% endif %}<a href="team.html">Meet the team →</a></p></aside></div>{% endif %}
+  </div>
+</section>
+{% include article-cta.html %}
+</main>
+{% include footer.html %}
+<script id="bp-copy-js">document.querySelectorAll(".bp-copy").forEach(function(b){b.addEventListener("click",function(){try{navigator.clipboard.writeText(b.dataset.url);b.classList.add("ok");setTimeout(function(){b.classList.remove("ok")},1600)}catch(e){}})});
+/* Writes "ClinMaker" in the article text as the wordmark, as on every other page */
+(function(){var art=document.querySelector(".bp-article");if(!art)return;var w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),n,list=[];while((n=w.nextNode()))if(n.nodeValue.indexOf("ClinMaker")>-1&&!n.parentNode.closest(".cm-wm,a,code,pre"))list.push(n);list.forEach(function(t){var parts=t.nodeValue.split("ClinMaker"),f=document.createDocumentFragment();parts.forEach(function(p,i){if(i){var s=document.createElement("span");s.className="cm-wm";s.innerHTML="Clin<span>Maker</span>";f.appendChild(s)}f.appendChild(document.createTextNode(p))});t.parentNode.replaceChild(f,t)})})();</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("nav-hold")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Protocol Workspace · The protocol as a structured study · ClinMaker</title>
+  <meta name="description" content="Write, digitize or import a clinical trial protocol as one structured USDM 4.0 study in ICH M11 order, with guided writing, review and e-signature approval, amendment impact assessment, and USDM, registry and Word outputs.">
+  <meta name="theme-color" content="#fbf3ee">
+  <meta property="og:title" content="Protocol Workspace · ClinMaker">
+  <meta property="og:description" content="The protocol as one structured USDM 4.0 study, written in ICH M11 order, that every later team can read.">
+  <meta property="og:image" content="https://clinmaker.com/assets/logo-lockup-tagline.png">
+  <meta property="og:url" content="https://clinmaker.com/protocol-workspace.html">
+  <link rel="canonical" href="https://clinmaker.com/protocol-workspace.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27 viewBox=%270 0 64 64%27 fill=%27none%27%3E%3Cpath d=%27M50 14 a22 22 0 1 0 0 36%27 stroke=%27%23d87654%27 stroke-width=%276%27 stroke-linecap=%27round%27 fill=%27none%27%2F%3E%3Cpath d=%27M20 26 Q 26 32 32 26 T 44 26%27 stroke=%27%23d87654%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%2F%3E%3Cpath d=%27M20 38 Q 26 32 32 38 T 44 38%27 stroke=%27%230e7490%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%2F%3E%3Cline x1=%2726%27 y1=%2729%27 x2=%2726%27 y2=%2735%27 stroke=%27%237850dc%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%2F%3E%3Cline x1=%2732%27 y1=%2727%27 x2=%2732%27 y2=%2737%27 stroke=%27%237850dc%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%2F%3E%3Cline x1=%2738%27 y1=%2729%27 x2=%2738%27 y2=%2735%27 stroke=%27%237850dc%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="alternate icon" type="image/png" href="assets/favicon-256.png?v=4">
+  <link rel="apple-touch-icon" href="assets/favicon-256.png?v=4">
+  <link rel="preload" href="assets/fonts/host-grotesk-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>/* Hidden until assets/v7.css applies, so an unstyled first paint never flashes (a giant logo); shown after 3s regardless */html{background:#fbf8f6}body{opacity:0;animation:cm-reveal 0s 3s forwards}@keyframes cm-reveal{to{opacity:1}}</style>
+  <link rel="stylesheet" href="assets/v7.css?v=20261127b">
+  <link rel="stylesheet" href="assets/story.css?v=2">
+  <script src="assets/story.js?v=1" defer></script>
+  <script src="assets/v7.js?v=20261206b" defer></script>
+  <!-- Plausible: cookie-free analytics (no cookies, no personal data), counted on clinmaker.com only -->
+  <script defer data-domain="clinmaker.com" src="https://plausible.io/js/script.outbound-links.js"></script>
+  <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+  <style>
+    /* Page-level: space under the status pill in a page hero; centre a tall hero screen */
+    .page-hero .eyebrow { margin-bottom: 22px; }
+    .page-hero-grid.mid { align-items: center; }
+  </style>
+  <link rel="stylesheet" href="assets/page-hero.css?v=10">
+  <link rel="stylesheet" href="assets/marketing.css?v=26">
+  <script src="assets/page-hero.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ═══════════ HEADER (shared: copy verbatim to every page) ═══════════ -->
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="./" aria-label="ClinMaker home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M50 14 a22 22 0 1 0 0 36" stroke="#d87654" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M20 26 Q 26 32 32 26 T 44 26" stroke="#d87654" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M20 38 Q 26 32 32 38 T 44 38" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" fill="none"/><line x1="26" y1="29" x2="26" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="32" y1="27" x2="32" y2="37" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="38" y1="29" x2="38" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="wordmark"><span>Clin</span><span class="m">Maker</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li class="nav-item" data-dd>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="dd-product">Platform <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dropdown" id="dd-product">
+            <a class="dd-link" href="platform.html"><b>Overview</b></a>
+            <a class="dd-link" href="use-cases.html"><b>Use Cases</b></a>
+            <div class="dd-sep"></div>
+            <a class="dd-link" href="protocol-workspace.html"><b>Protocol Workspace</b></a>
+            <a class="dd-link" href="study-build.html"><b>Study Build</b></a>
+            <div class="dd-sep"></div>
+            <a class="dd-link" href="security.html"><b>Trust and Compliance</b></a>
+          </div>
+        </li>
+        <li class="nav-item" data-dd>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="dd-resources">Resources <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dropdown" id="dd-resources">
+            <a class="dd-link" href="request.html?type=demo"><b>Request a demo</b></a>
+            <a class="dd-link" href="early-adopter.html"><b>Early Adopter Program</b></a>
+            <a class="dd-link" href="faq.html"><b>FAQ</b></a>
+          </div>
+        </li>
+        <li class="nav-item" data-dd>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="dd-company">About Us <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dropdown" id="dd-company">
+            <a class="dd-link" href="story.html"><b>Story</b></a>
+            <a class="dd-link" href="team.html"><b>Team</b></a>
+            <a class="dd-link" href="who-we-serve.html"><b>Who we Serve</b></a>
+            <a class="dd-link" href="blog.html"><b>Blog</b></a>
+            <a class="dd-link" href="contact.html"><b>Contact</b></a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="request.html?type=demo">Request a demo</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Menu</button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="m-group"><span class="label">Platform</span>
+        <a href="platform.html">Overview</a><a href="use-cases.html">Use Cases</a><a href="protocol-workspace.html">Protocol Workspace</a><a href="study-build.html">Study Build</a><a href="security.html">Trust and Compliance</a>
+      </div>
+      <div class="m-group"><span class="label">Resources</span>
+        <a href="request.html?type=demo">Request a demo</a><a href="early-adopter.html">Early Adopter Program</a><a href="faq.html">FAQ</a>
+      </div>
+      <div class="m-group"><span class="label">About Us</span>
+        <a href="story.html">Story</a><a href="team.html">Team</a><a href="who-we-serve.html">Who we Serve</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="m-actions">
+        <a class="btn btn-primary" href="request.html?type=demo">Request a demo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="band-top fade grain" aria-labelledby="pd-h">
+  <div class="wrap page-hero mk-hero">
+    <p class="crumbs"><a href="./">Home</a><span>/</span><a href="platform.html">Platform</a><span>/</span><span>Protocol Workspace</span></p>
+    <p class="eyebrow"><b>Early adopter program</b>Places now open</p>
+    <h1 id="pd-h">A protocol every team can build from, the day it is approved.</h1>
+    <p class="mk-sub">Your writers author in ICH M11 order while <span class="cm-wm">Clin<span>Maker</span></span> holds the study as structured data on USDM 4.0. Registry records, the casebook and every amendment read from it directly, so nobody retypes the protocol again.</p>
+    <div class="mk-ctas">
+      <a class="btn btn-primary" href="request.html?type=demo#request-form">Request a demo</a>
+      <a class="link-arrow" href="request.html?type=early#request-form">Structure your own protocol →</a>
+    </div>
+
+    <div class="mk-show">
+      <figure class="mk-shot">
+        <img src="assets/screens/mk/pw-full.webp?v=1" width="2400" height="903" fetchpriority="high" alt="The ClinMaker Protocol Workspace: ICH M11 sections on the left, section 9.1.1 Definitions of Adverse Events generated from the structured study design, and AI tools and precedent reuse on the right.">
+        <span class="mk-pin" style="left:22%;top:21%"><i></i>ICH M11 guidance on every section</span>
+        <span class="mk-pin cy" style="left:3%;bottom:7%"><i></i>Written from the structured study</span>
+        <span class="mk-pin vi" style="right:3%;top:24%"><i></i>AI changes arrive as proposals</span>
+        <span class="mk-pin" style="right:6%;bottom:9%"><i></i>Reuse approved precedent</span>
+      </figure>
+    </div>
+
+    <div class="mk-proof">
+      <div><b>ICH M11 order</b><span>84 sections, guided step by step.</span></div>
+      <div><b>USDM 4.0 study</b><span>The design is held as data, not as prose.</span></div>
+      <div><b>Registry-ready</b><span>ClinicalTrials.gov XML and EU CTIS data, prepared from the same study.</span></div>
+      <div><b>Checked on export</b><span>CDISC CORE checks run before the USDM export.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHAT CHANGES FOR YOUR TEAM ═══════════ -->
+<section class="section" id="outcomes" aria-labelledby="oc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">What changes for your team</p>
+        <h2 id="oc-h">Less rework for writers. A clean handoff for everyone after them.</h2>
+      </div>
+      <p>The protocol stops being a document each team re-reads and becomes the study itself, written, reviewed and amended in one place.</p>
+    </div>
+    <ol class="mk-outs">
+      <li class="mk-out">
+        <div class="mk-otx">
+          <p class="mk-who">Start fast</p>
+          <h3>Start from the protocol you already have.</h3>
+          <p>Import a Word, PDF or USDM file. AI extracts the study design, and your team reviews what it found, so nobody retypes a protocol that already exists.</p>
+          <ul class="mk-ticks"><li>Word, PDF, text or USDM 4.0 JSON</li><li>Objectives, eligibility and interventions extracted</li><li>Your team reviews what was extracted before anything is applied</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-pw-1.webp?v=4" width="1600" height="1200" loading="lazy" alt="Importing a protocol from PDF, Word, text or USDM 4.0 JSON, with AI-assisted extraction."></figure>
+      </li>
+      <li class="mk-out flip">
+        <div class="mk-otx">
+          <p class="mk-who">Structured as you write</p>
+          <h3>ICH M11 order, with the structure built in.</h3>
+          <p>A guide takes the team section by section and shows what is still open. Key sections are bound to the structured study, and <span class="cm-wm">Clin<span>Maker</span></span> flags when the text and the design fall out of step.</p>
+          <ul class="mk-ticks"><li>All 84 ICH M11 sections, guided</li><li>33 sections bound to the structured study</li><li>Section-by-section review, with an e-signed protocol approval</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-pw-2.webp?v=4" width="1600" height="1200" loading="lazy" alt="The guided ICH M11 steps, showing what is next and what is still open."></figure>
+      </li>
+      <li class="mk-out">
+        <div class="mk-otx">
+          <p class="mk-who">AI, governed</p>
+          <h3>AI drafts. Your experts decide.</h3>
+          <p>Improve wording, apply ICH M11 tone or check a section against the schedule. Every AI change arrives as a proposal, nothing is applied until a person accepts it, and every decision is recorded.</p>
+          <ul class="mk-ticks"><li>Changes arrive as proposals</li><li>Nothing applied without a person</li><li>AI drafts and decisions in the audit trail</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-pw-3.webp?v=4" width="1600" height="1200" loading="lazy" alt="The AI menu with changes set to arrive as proposals."></figure>
+      </li>
+      <li class="mk-out flip">
+        <div class="mk-otx">
+          <p class="mk-who">Amendments</p>
+          <h3>See everything an amendment touches, before you sign.</h3>
+          <p>The average protocol now has 3.3 amendments.<sup><a href="#fn-amend" aria-label="Source">1</a></sup> Classify each change, run it against impact rules for IRB, sites, the build, documents and vendors, and sign off once.</p>
+          <ul class="mk-ticks"><li>62 impact rules, each citing the regulation, guideline or agreement behind it</li><li>Only what changed is reviewed again</li><li>Your team opens a new draft of the build in one step; the live one stays put</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/mk/amend-tile.webp?v=1" width="1600" height="1200" loading="lazy" alt="Amendment impact rules, each with a severity, the protocol sections it watches and the regulation it cites."></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ A DOCUMENT VS A STRUCTURED PROTOCOL ═══════════ -->
+<section class="section alt" id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Why it matters</p>
+        <h2 id="cmp-h">A protocol document, compared with a structured protocol.</h2>
+      </div>
+      <p>The writing looks the same. What changes is everything that happens after it.</p>
+    </div>
+    <div class="mk-cmp" style="--cols:2" role="table" aria-label="A Word protocol compared with a ClinMaker protocol">
+      <div class="mk-row hd" role="row"><span role="columnheader"></span><span role="columnheader">A Word protocol</span><span class="cm" role="columnheader">A <span class="cm-wm">Clin<span>Maker</span></span> protocol</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Writing</span><span data-h="Word" role="cell">Templates and tracked changes.</span><span class="cm" data-h="ClinMaker" role="cell">ICH M11 guidance on every section, held as USDM 4.0.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Review</span><span data-h="Word" role="cell">Comments in email, versions in folders.</span><span class="cm" data-h="ClinMaker" role="cell">Section-by-section review with assigned reviewers, and an e-signed protocol approval.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Registries</span><span data-h="Word" role="cell">Retyped into ClinicalTrials.gov and EU CTIS.</span><span class="cm" data-h="ClinMaker" role="cell">Exported from the same study.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">The build</span><span data-h="Word" role="cell">Data management re-reads the PDF.</span><span class="cm" data-h="ClinMaker" role="cell">The casebook starts from the approved study.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Amendments</span><span data-h="Word" role="cell">Every team re-reads to find what changed.</span><span class="cm" data-h="ClinMaker" role="cell">One impact assessment, signed once, with the rule behind each finding.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GET STARTED ═══════════ -->
+<section class="section" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="td grain">
+      <div>
+        <p class="label">Get started</p>
+        <h2 id="start-h">See it live, then structure your own protocol.</h2>
+        <p class="lead">A 30-minute live demo shows a protocol structured in ICH M11 order and carried through an amendment. As an early adopter, you then structure one of your own protocols, under mutual NDA.</p>
+        <div class="td-ctas">
+          <a class="btn btn-primary" href="request.html?type=demo#request-form">Request a demo</a>
+          <a class="link-arrow" href="request.html?type=early#request-form">Structure your protocol as an early adopter →</a>
+        </div>
+      </div>
+      <div class="deliv">
+        <div><span class="d">Demo</span><a href="request.html?type=demo#request-form"><b>A 30-minute live walkthrough</b><span class="s">On our demo study.</span></a></div>
+        <div><span class="d">Early adopters</span><a href="request.html?type=early#request-form"><b>Scoped to one protocol</b><span class="s">Runs alongside your current process, so you can compare the results side by side.</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<!-- ═══════════ FOOTER (shared: copy verbatim to every page; footnotes optional) ═══════════ -->
+<footer class="site-footer ft-slim ft-full">
+  <div class="wrap">
+    <div class="ft-top ft-4">
+      <div class="ft-brand">
+
+        <a class="brand" href="./" aria-label="ClinMaker home">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M50 14 a22 22 0 1 0 0 36" stroke="#d87654" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M20 26 Q 26 32 32 26 T 44 26" stroke="#d87654" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M20 38 Q 26 32 32 38 T 44 38" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" fill="none"/><line x1="26" y1="29" x2="26" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="32" y1="27" x2="32" y2="37" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="38" y1="29" x2="38" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="wordmark"><span>Clin</span><span class="m">Maker</span></span>
+        </a>
+        <svg class="ft-tagline" viewBox="0 0 224.9 14" role="img" aria-label="Standards at the core. Submission at the finish."><text x="0" y="10.5" textLength="224.9" lengthAdjust="spacing">Standards at the core. Submission at the finish.</text></svg>
+        <span class="mono">contact@clinmaker.com</span>
+      </div>
+      <div class="ft-col"><h4>Platform</h4><ul>
+        <li><a href="platform.html">Overview</a></li>
+        <li><a href="use-cases.html">Use Cases</a></li>
+        <li><a href="protocol-workspace.html">Protocol Workspace</a></li>
+        <li><a href="study-build.html">Study Build</a></li>
+        <li><a href="security.html">Trust and Compliance</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Resources</h4><ul>
+        <li><a href="request.html?type=demo">Request a demo</a></li>
+        <li><a href="early-adopter.html">Early Adopter Program</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>About Us</h4><ul>
+        <li><a href="story.html">Story</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="who-we-serve.html">Who we Serve</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="ft-connect">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/clinmaker" data-social="linkedin" rel="noopener" target="_blank" aria-label="ClinMaker on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span><span class="cm-wm">Clin<span>Maker</span></span></span></a></li>
+          <li><a href="https://x.com/ClinMaker" data-social="x" rel="noopener" target="_blank" aria-label="ClinMaker on X, @ClinMaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg><span>@ClinMaker</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <span>© 2026 <span class="cm-wm">Clin<span>Maker</span></span>, LLC</span>
+      <nav aria-label="Legal"><a href="careers.html">Careers</a><a href="news.html">News</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+    <div class="ft-notes">
+      <p id="fn-amend"><sup>1</sup>Tufts CSDD protocol amendment benchmark (952 protocols), as cited by WCG Clinical and ACRP <i>Clinical Researcher</i> (August 2026). Average number of amendments per protocol, across all phases.</p>
+      
+    </div>
+  </div>
+</footer>
+</body>
+</html>

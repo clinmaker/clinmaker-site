@@ -1,0 +1,627 @@
+/* B3 · the whole picture. The hero says what ClinMaker is and who it is for; the band under it shows the
+   whole platform at a glance (design, build, amend, then run and submit), each part with one line and one
+   small product moment. Further down, "What comes next" lists every module still in development. */
+
+/* ───── Where ClinMaker is today: the two modules, then the three parts in development ───── */
+.now-std { margin: 0 0 clamp(22px, 2.4vw, 32px); }
+.now-std .link-arrow { margin-left: 10px; font-size: 14px; }
+
+.later { margin-top: clamp(28px, 3vw, 44px); }
+.later-k { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 15.5px; color: var(--ink-2); }
+.later-k .link-arrow { margin-left: auto; font-size: 14.5px; }
+.trail.trail-next { margin-top: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .trail.trail-next { grid-template-columns: minmax(0, 1fr); } .later-k .link-arrow { margin-left: 0; } }
+/* The closing section's one line about the founders */
+.td-team { margin: 22px 0 0; max-width: 36em; font-size: 14.5px; line-height: 1.55; color: var(--ink-muted); }
+.td-team a { color: var(--brand-700); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.td-team a:hover { text-decoration: underline; }
+
+/* ───── The stage cards (used for the three parts in development) ───── */
+.next-intro { margin: 0; max-width: 46em; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.trail { list-style: none; margin: clamp(26px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1199px) { .trail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .trail { grid-template-columns: minmax(0, 1fr); } }
+.trail > li { min-width: 0; display: grid; align-content: start; gap: 12px; padding: clamp(18px, 1.8vw, 24px); border-radius: 22px; }
+.trail .t-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.trail .t-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.trail .k { font: 500 12px/1 var(--mono); color: var(--ink-muted); }
+.trail h3 { margin: 6px 0 0; font: 600 clamp(1.1rem, 1.35vw, 1.3rem)/1.2 var(--display); letter-spacing: -0.015em; color: var(--ink); }
+.trail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+.trail ul li { display: flex; align-items: center; gap: 8px; }
+.trail ul li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: var(--border-strong); }
+.trail .now { background: linear-gradient(160deg, #fff 0%, var(--brand-50) 100%); border: 1px solid var(--brand-200); box-shadow: 0 30px 60px -44px rgba(74,39,28,.5); }
+.trail .now:nth-child(2) { background: linear-gradient(160deg, #fff 0%, var(--cyan-50) 100%); border-color: var(--cyan-200); }
+.trail .now ul li { font-weight: 600; color: var(--ink); }
+.trail .now ul li::before { background: var(--brand-500); }
+.trail .now:nth-child(2) ul li::before { background: var(--cyan); }
+.trail .next { background: rgba(255,255,255,.45); border: 1px dashed var(--border-strong); }
+
+/* Keep "protocol-first" on one line when the headline wraps on phones */
+.hb3 h1 .nw { font-style: normal; white-space: nowrap; }
+
+/* ───── The hero graphic: one protocol at the centre, every team's work drawn from it ─────
+   home.js draws the lines from the protocol to each card; solid while it is ready, dashed while it is coming. */
+.hub { grid-area: tb; position: relative; margin: clamp(24px, 2.8vw, 40px) 0 0; height: clamp(320px, calc(100vh - 395px), 560px);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 330px) minmax(0, 1fr); column-gap: clamp(56px, 7vw, 128px); align-items: center;
+  padding: clamp(14px, 2vw, 32px) clamp(20px, 3vw, 48px); border-radius: var(--r-card); isolation: isolate;
+  background: rgba(255,255,255,.38); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 50px 100px -70px rgba(74,39,28,.5); }
+@supports (height: 100svh) { .hub { height: clamp(320px, calc(100svh - 395px), 560px); } }
+/* Short laptop screens: less padding, so the four steps still fit */
+@media (max-height: 820px) and (min-width: 901px) { .hub { padding-block: 12px; } }
+/* Narrow laptops: each card keeps its standard and its name; the one-line description steps aside */
+@media (max-width: 1199px) and (min-width: 901px) {
+  .hn-t > span { display: none; }
+  .hub-node { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  .hn-ic { width: 32px; height: 32px; }
+  .hn-t small { font-size: 10px; white-space: nowrap; }
+}
+/* Ripples from the protocol: it is the one source */
+.hub::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(177,94,65,.11) 0 1px, rgba(177,94,65,0) 1.5px 58px);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 25%, transparent 100%); mask-image: radial-gradient(closest-side at 50% 50%, #000 25%, transparent 100%); }
+.hub-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; pointer-events: none; }
+
+/* The cards around it: what each team builds from the protocol */
+.hub-side { list-style: none; margin: 0; padding: 0; display: grid; align-content: center; gap: clamp(8px, 1.1vw, 14px); z-index: 1; }
+.hub-l { justify-items: end; }
+.hub-r { justify-items: start; }
+.hub-node { width: min(100%, 290px); display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 14px 9px 10px; border-radius: 16px;
+  background: rgba(255,255,255,.94); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 20px 40px -28px rgba(74,39,28,.45); }
+.hn-ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand-600); }
+.hub-r .hn-ic { background: var(--cyan-50); color: var(--cyan-700); }
+.hn-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hn-t { min-width: 0; display: grid; gap: 1px; }
+.hn-t small { font: 500 10.5px/1.35 var(--mono); color: var(--ink-muted); }
+.hn-t b { font: 600 14.5px/1.25 var(--sans); color: var(--ink); }
+.hn-t > span { font-size: 12.5px; line-height: 1.35; color: var(--ink-muted); }
+.hub-node.next { background: rgba(255,255,255,.4); border: 1px dashed rgba(28,26,22,.24); box-shadow: none; }
+.hub-node.next .hn-ic { background: transparent; border: 1px dashed var(--border-strong); color: var(--ink-muted); }
+.hub-node.next b { color: var(--ink-2); font-weight: 500; }
+
+/* The pipeline's end: the submission package, where everything downstream arrives */
+/* Same size as the other steps; only its colour marks it as the end point */
+.hub-node.end { border: 1px solid var(--brand-300); background: linear-gradient(135deg, #fff 0%, var(--brand-50) 100%); box-shadow: 0 20px 40px -26px rgba(177,94,65,.55); }
+.hub-node.end .hn-ic { background: var(--brand-600); color: #fff; }
+.hub-node.end small { color: var(--brand-700); }
+
+/* The protocol, at the centre */
+.hub-doc { position: relative; z-index: 1; padding: 18px 18px 16px; border-radius: 20px; background: #fff; border: 1px solid var(--brand-200);
+  box-shadow: 0 0 0 8px rgba(255,255,255,.55), 0 40px 80px -40px rgba(74,39,28,.55), 0 14px 30px -20px rgba(14,116,144,.25); }
+.hd-top { display: flex; align-items: center; gap: 9px; }
+.hd-top .mark { width: 26px; height: 26px; flex-shrink: 0; }
+.hd-top b { margin-right: auto; font: 600 15.5px/1.2 var(--sans); color: var(--ink); }
+.hd-top .pill { font-size: 10.5px; padding: 5px 7px; }
+.hd-k { margin: 9px 0 12px; font: 500 11.5px/1.3 var(--mono); color: var(--ai-violet); }
+.hd-secs { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.hd-secs li { padding: 6px 9px; border-radius: 8px; background: #faf7f4; font: 400 13px/1.35 Georgia, "Times New Roman", serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-secs li span { margin-right: 8px; font: 500 11px/1 var(--mono); color: var(--brand-600); }
+.hd-foot { margin: 12px 0 0; font-size: 12.5px; font-weight: 600; color: var(--brand-700); }
+
+/* The lines (drawn by home.js) */
+.hub-lines .hl { fill: none; stroke-width: 1.5; }
+.hub-lines .hl.now.l { stroke: var(--brand-400); }
+.hub-lines .hl.now.r { stroke: var(--cyan); stroke-opacity: .75; }
+.hub-lines .hl.next { stroke: rgba(28,26,22,.3); stroke-dasharray: .014 .014; }
+.hub-lines .hd { fill: #fff; stroke-width: 1.5; }
+.hub-lines .hd.now.l { stroke: var(--brand-400); }
+.hub-lines .hd.now.r { stroke: var(--cyan); }
+.hub-lines .hd.next { stroke: rgba(28,26,22,.3); }
+.hub-lines .hp.l { fill: var(--brand-500); }
+.hub-lines .hp.r { fill: var(--cyan); }
+.hub-lines .rail { fill: none; stroke: var(--cyan); stroke-opacity: .55; stroke-width: 1.5; }
+.hub-lines .tick { stroke: var(--cyan); stroke-opacity: .55; stroke-width: 1.5; }
+.hub-lines .stop circle { fill: #fff; stroke: var(--cyan); stroke-width: 1.5; }
+.hub-lines .stop text { font: 500 10px var(--mono); fill: var(--cyan-700); text-anchor: middle; dominant-baseline: central; }
+.hub-lines .stop.end circle { fill: var(--brand-600); stroke: var(--brand-600); }
+.hub-lines .stop.end text { fill: #fff; }
+
+/* Entrance: the protocol settles, the cards appear, the lines draw out to them */
+@media (prefers-reduced-motion: no-preference) {
+  .hub-doc { animation: hub-doc .9s var(--ease) .35s both; }
+  .hub-node { animation: fade-in .7s ease both; animation-delay: calc(var(--i) * 90ms + .7s); }
+  .hub:not(.drawn) .hl.now { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hl-draw 1s var(--ease) forwards; animation-delay: calc(var(--i) * 110ms + .9s); }
+  .hub:not(.drawn) .hl.next, .hub:not(.drawn) .hd, .hub:not(.drawn) .tick, .hub:not(.drawn) .stop { opacity: 0; animation: fade-in .8s ease forwards; animation-delay: calc(var(--i) * 110ms + 1.2s); }
+  .hub:not(.drawn) .rail { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hl-draw 1.8s var(--ease) 1s forwards; }
+}
+@keyframes hub-doc { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes hl-draw { to { stroke-dashoffset: 0; } }
+
+/* Tablets and phones: the protocol, then the pipeline in order, then what comes straight from the protocol; no lines */
+@media (max-width: 900px) {
+  .hub { height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; }
+  .hub::before { -webkit-mask-image: radial-gradient(closest-side at 50% 18%, #000 20%, transparent 100%); mask-image: radial-gradient(closest-side at 50% 18%, #000 20%, transparent 100%); }
+  .hub-lines { display: none; }
+  .hub-doc { order: 0; align-self: center; width: min(100%, 380px); margin-bottom: 6px; }
+  .hub-r { order: 1; justify-items: stretch; counter-reset: step; }
+  .hub-l { order: 2; justify-items: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+  .hub-node, .hub-node.end { width: 100%; }
+  .hub-r .hub-node { counter-increment: step; }
+  .hub-r .hn-t small::before { content: counter(step) " · "; color: var(--cyan-700); }
+}
+@media (max-width: 720px) { .hub-l { grid-template-columns: minmax(0, 1fr); } }
+
+/* ───── The protocol card turns from unstructured text into a structured study ─────
+   home.js cycles .is-raw (the draft document) and .is-marking (phrases tagged with their ICH M11 section).
+   Without the script, or with reduced motion, the card simply shows the structured study. */
+.hd-swap { display: grid; }
+.hd-swap > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 9px; transition: opacity .5s ease, transform .6s var(--ease); }
+.hd-title { margin-right: auto; min-width: 0; }
+.hd-title b { margin-right: 0; }
+.hd-title .a b { font: 500 12.5px/1.2 var(--mono); color: var(--ink-2); white-space: nowrap; }
+.doc-ic { width: 24px; height: 24px; flex-shrink: 0; color: var(--ink-muted); }
+.hd-k.hd-swap > .a, .hd-foot.hd-swap > .a { color: var(--ink-muted); }
+.hub-doc.is-raw .hd-swap > .b { opacity: 0; transform: translateY(4px); }
+.hub-doc:not(.is-raw) .hd-swap > .a { opacity: 0; transform: translateY(-4px); }
+
+.hd-body { position: relative; }
+.hd-raw { position: absolute; inset: 0; margin: 0; overflow: hidden; padding: 2px 2px 0; font: 400 11.5px/1.6 Georgia, "Times New Roman", serif; color: var(--ink-2); text-align: justify; hyphens: auto;
+  -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent);
+  transition: opacity .55s ease, filter .55s ease, transform .7s var(--ease); }
+.hub-doc:not(.is-raw) .hd-raw { opacity: 0; filter: blur(4px); transform: scale(.98); pointer-events: none; }
+.hd-raw mark { color: inherit; background: transparent; border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -1.5px 0 rgba(216,118,84,0);
+  transition: background-color .4s ease, box-shadow .4s ease; transition-delay: calc(var(--k, 0) * 260ms); }
+.hd-raw mark sup { margin-left: 2px; font: 600 8.5px/1 var(--mono); color: var(--brand-700); opacity: 0; transition: opacity .3s ease; transition-delay: calc(var(--k, 0) * 260ms + 150ms); }
+.hub-doc.is-marking .hd-raw mark { background: var(--brand-100); box-shadow: inset 0 -1.5px 0 var(--brand-500); }
+.hub-doc.is-marking .hd-raw mark sup { opacity: 1; }
+.hd-secs li { transition: opacity .45s ease, transform .6s var(--ease); transition-delay: calc(var(--k, 0) * 90ms + 250ms); }
+.hub-doc.is-raw .hd-secs li { opacity: 0; transform: translateY(8px); transition-delay: 0s; }
+
+/* While the protocol is still a document, nothing flows downstream */
+.hub-lines .flow, .hub-lines .pulses { transition: opacity .7s ease; }
+.hub.is-raw .hub-lines .flow { opacity: .28; }
+.hub.is-raw .hub-lines .pulses { opacity: 0; }
+.hub-node { transition: filter .7s ease; }
+.hub.is-raw .hub-node { filter: grayscale(.7) opacity(.55); }
+@media (max-width: 1360px) { .hd-raw { font-size: 11px; line-height: 1.55; } }
+@media (max-width: 1199px) { .hd-raw { font-size: 10.5px; line-height: 1.5; } }
+
+/* ───── Platform-wide layers under the graphic: the Document centre, then the Standards foundation ───── */
+.hub { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 8px; }
+.hub-layer { grid-column: 1 / -1; position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 9px 18px; border-radius: 14px; font-size: 13.5px; color: var(--ink-2); }
+.hub-layer b { font: 600 14.5px/1.2 var(--sans); color: var(--ink); }
+.hl-k { font: 500 10.5px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted); min-width: 88px; }
+.hub-docs { background: rgba(255,255,255,.88); border: 1px solid var(--brand-200); box-shadow: 0 16px 32px -26px rgba(74,39,28,.45); }
+.hub-std { background: linear-gradient(90deg, var(--cyan-50), #f4f1ed); border: 1px solid var(--cyan-200); }
+.hub-std .hl-chips { display: flex; gap: 6px; }
+.hub-std .std { font-size: 11.5px; }
+.hub.is-raw .hub-layer { filter: grayscale(.7) opacity(.6); transition: filter .7s ease; }
+.hub-layer { transition: filter .7s ease; }
+@media (max-width: 900px) {
+  .hub-docs { order: 3; } .hub-std { order: 4; }
+  .hl-k { min-width: 0; }
+}
+/* Short laptop screens: the two layers share one row, and the protocol card's rows tighten */
+@media (max-height: 820px) and (min-width: 901px) {
+  .hub { grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 330px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .hub-docs { grid-column: 1 / 3; grid-row: 2; }
+  .hub-std { grid-column: 3 / 4; grid-row: 2; }
+  .hub-layer { padding-block: 7px; }
+  .hl-k { min-width: 0; }
+  .hub-docs .hl-t { display: none; }
+  .hub-std .hl-k { display: none; }
+  .hub-std { flex-wrap: nowrap; gap: 10px; padding-inline: 14px; }
+  .hub-std .std { padding: 4px 7px; }
+  .hd-secs { gap: 3px; }
+  .hd-secs li { padding-block: 4px; }
+}
+@media (max-width: 1199px) and (min-width: 901px) { .hub { height: clamp(380px, calc(100svh - 330px), 560px); } }
+
+/* Status pills (the same rules as assets/story.css, which this page no longer loads) */
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 11.5px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--ink-2); white-space: nowrap; }
+.pill.cy { color: var(--cyan-700); background: var(--cyan-50); border-color: var(--cyan-200); }
+.pill.br { color: var(--brand-700); background: var(--brand-50); border-color: var(--brand-200); }
+.pill.ok { color: #1f6b46; background: #e8f5ee; border-color: #bfe3cd; }
+.pill.hi { color: #9a3412; background: #fdecea; border-color: #f3c2b6; }
+.pill.md { color: #8a5a00; background: #fdf3dc; border-color: #f1d9a0; }
+.pill.lo { color: var(--ink-muted); }
+
+/* The platform layer names the services every module shares; the foundation names the standards */
+.hub-docs .hl-chips { display: flex; gap: 6px; margin-left: auto; }
+.hub-layer .svc { font: 500 11.5px/1 var(--sans); padding: 5px 9px; border-radius: 999px; background: var(--brand-50); border: 1px solid var(--brand-200); color: var(--brand-800, #6f3b29); white-space: nowrap; }
+.hub-std .hl-chips { flex-wrap: wrap; }
+@media (max-height: 820px) and (min-width: 901px) { .hub-std .std.x { display: none; } .hub-docs .hl-chips { margin-left: 8px; } }
+@media (max-width: 1199px) and (min-width: 901px) { .hub-std .std.x { display: none; } .hub-docs .hl-t { display: none; } }
+@media (max-width: 900px) { .hub-docs .hl-chips { margin-left: 0; flex-wrap: wrap; } }
+
+/* ───── The two layers as curved bands around the protocol (drawn by home.js); rows only on small screens ───── */
+@media (min-width: 901px) {
+  .hub { grid-template-rows: minmax(0, 1fr); }
+  .hub-layer { display: none; }
+}
+.hub-lines .ring-band { fill: none; stroke-width: 24; stroke-linecap: round; }
+.hub-lines .ring-band.std { stroke: rgba(186, 223, 231, .55); }
+.hub-lines .ring-band.docs { stroke: rgba(248, 201, 181, .5); }
+.hub-lines .ring-path { fill: none; stroke: none; }
+.hub-lines .ring-txt { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; dominant-baseline: central; }
+.hub-lines .ring-txt.std { fill: var(--cyan-700); }
+.hub-lines .ring-txt.docs { fill: var(--brand-700); }
+@media (prefers-reduced-motion: no-preference) {
+  .hub:not(.drawn) .rings { opacity: 0; animation: fade-in 1s ease .6s forwards; }
+}
+
+/* ───── The arcs in motion: they draw in once, rest while the protocol is a document,
+   then light up in turn (standards, then the Document centre) once it is structured ───── */
+.hub-lines .rings { transition: filter .7s ease; }
+.hub.is-raw .hub-lines .rings { filter: opacity(.35) grayscale(.5); }
+.hub-lines .ring-glow { fill: none; stroke: rgba(255,255,255,.95); stroke-width: 24; stroke-linecap: round; stroke-dasharray: .16 1.4; stroke-dashoffset: .16; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hub:not(.drawn) .ring-band { animation: ring-draw 1.3s var(--ease) .5s both; }
+  .hub:not(.drawn) .ring-txt { opacity: 0; animation: fade-in .9s ease 1.4s forwards; }
+  .hub.ring-std-on .ring-glow.std, .hub.ring-docs-on .ring-glow.docs { animation: ring-sweep 1.2s var(--ease) both; }
+  .hub.ring-std-on .ring-band.std, .hub.ring-docs-on .ring-band.docs { animation: ring-flush 1.2s ease both; }
+}
+@keyframes ring-draw { from { stroke-dasharray: 0 1; stroke-dashoffset: -.5; } to { stroke-dasharray: 1 0; stroke-dashoffset: 0; } }
+@keyframes ring-sweep { 0% { opacity: 0; stroke-dashoffset: .16; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { opacity: 0; stroke-dashoffset: -1; } }
+@keyframes ring-flush { 0% { filter: none; } 40% { filter: saturate(1.6) brightness(.95); } 100% { filter: none; } }
+
+/* ───── Your challenge → how ClinMaker addresses it (under the statistics in "Where it starts") ─────
+   Each row joins a challenge to its answer: a teal-to-terracotta line with the ClinMaker mark on it. */
+.cd { margin-top: clamp(36px, 4vw, 56px); display: grid; gap: 14px; }
+.cd-head, .cd-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(64px, 6vw, 96px) minmax(0, 1fr); align-items: stretch; }
+.cd-h { margin: 0 0 2px; font: 600 clamp(1.15rem, 1.5vw, 1.4rem)/1.2 var(--display); letter-spacing: -0.015em; }
+.cd-h-l { color: var(--cyan-700); }
+.cd-h-r { color: var(--brand-700); }
+.cd-h-mid { align-self: center; height: 2px; margin-inline: 14px; border-radius: 2px; background: linear-gradient(90deg, var(--cyan), var(--brand-500)); position: relative; }
+.cd-h-mid::after { content: ""; position: absolute; right: -2px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--brand-500); border-right: 2px solid var(--brand-500); transform: translateY(-50%) rotate(45deg); }
+.cd-ch, .cd-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 24px); border-radius: 18px; }
+.cd-ch p, .cd-dl p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.cd-ch { background: linear-gradient(120deg, var(--cyan-100) 0%, var(--cyan-50) 100%); border: 1px solid var(--cyan-200); }
+.cd-ch b { color: var(--cyan-700); }
+.cd-dl { background: linear-gradient(120deg, var(--brand-50) 0%, var(--brand-100) 100%); border: 1px solid var(--brand-200); box-shadow: 0 22px 44px -32px rgba(147,78,54,.45); }
+.cd-dl b { color: var(--brand-700); }
+.cd-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: normal 600 12px var(--mono); }
+.cd-ic.num { color: var(--cyan-700); background: #fff; border: 1.5px solid var(--cyan-200); }
+.cd-ic.ok { color: #fff; background: var(--brand-600); }
+.cd-ic.ok svg { width: 16px; height: 16px; }
+/* The bridge: the line from challenge to answer, with ClinMaker on it */
+.cd-bridge { position: relative; display: grid; place-items: center; }
+.cd-bridge::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, var(--cyan), var(--brand-500)); }
+.cd-bridge::after { content: ""; position: absolute; right: 2px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--brand-500); border-right: 2px solid var(--brand-500); transform: translateY(-50%) rotate(45deg); }
+.cd-node { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--brand-200); box-shadow: 0 10px 22px -12px rgba(177,94,65,.6); }
+.cd-node .cd-mk { width: 26px; height: 26px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cd .cd-ch, .cd .cd-dl, .cd .cd-node { opacity: 0; transition: opacity .6s ease, transform .8s var(--ease); }
+  .cd .cd-ch { transform: translateX(-14px); }
+  .cd .cd-dl { transform: translateX(14px); }
+  .cd .cd-node { transform: scale(.6); }
+  .cd .cd-bridge::before { transform: translateY(-50%) scaleX(0); transform-origin: left center; transition: transform .7s var(--ease); }
+  .cd.in .cd-ch, .cd.in .cd-dl, .cd.in .cd-node { opacity: 1; transform: none; }
+  .cd.in .cd-bridge::before { transform: translateY(-50%) scaleX(1); }
+  .cd.in .cd-row .cd-ch { transition-delay: calc(var(--i) * 180ms); }
+  .cd.in .cd-row .cd-bridge::before { transition-delay: calc(var(--i) * 180ms + 200ms); }
+  .cd.in .cd-row .cd-node { transition-delay: calc(var(--i) * 180ms + 380ms); }
+  .cd.in .cd-row .cd-dl { transition-delay: calc(var(--i) * 180ms + 520ms); }
+}
+@media (max-width: 760px) {
+  .cd-head { display: none; }
+  .cd-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 56px auto; margin-bottom: 18px; }
+  .cd-bridge::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: translateX(-50%); background: linear-gradient(180deg, var(--cyan), var(--brand-500)); }
+  .cd-bridge::after { display: none; }
+  .cd .cd-bridge::before { transform: translateX(-50%); }
+}
+@media (max-width: 760px) { .cd-bridge::before { display: none; } }
+
+/* Header without the arrow; the connector is a flexible curve that draws in, then light flows along it */
+.cd-h-mid { visibility: hidden; }
+.cd-bridge::before, .cd-bridge::after { display: none !important; }
+.cd-wave { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cd-wave path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cd-wave .w-base { stroke-width: 2; }
+.cd-wave .w-flow { stroke: #fff; stroke-width: 3; stroke-dasharray: .05 .28; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cd .cd-wave .w-base { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease); }
+  .cd.in .cd-wave .w-base { stroke-dashoffset: 0; }
+  .cd.in .cd-row .cd-wave .w-base { transition-delay: calc(var(--i) * 180ms + 200ms); }
+  .cd.in .cd-wave .w-flow { opacity: .9; animation: cd-flow 2.4s linear infinite; animation-delay: calc(var(--i) * 300ms + 1.4s); transition: opacity .6s ease 1.2s; }
+}
+@keyframes cd-flow { to { stroke-dashoffset: -.66; } }
+@media (max-width: 760px) { .cd-wave { display: none; } }
+.cd-wave { inset: auto 0; top: 50%; height: 40px; transform: translateY(-50%); }
+.cd-wave path { vector-effect: none; }
+.cd-wave .w-base { stroke-width: 2.2; }
+.cd-wave .w-flow { stroke-width: 3.2; }
+.cd-head, .cd-row { grid-template-columns: minmax(0, 1fr) clamp(120px, 11vw, 170px) minmax(0, 1fr); }
+.cd-node { width: 38px; height: 38px; }
+.cd-node .cd-mk { width: 22px; height: 22px; }
+@media (max-width: 760px) { .cd-head, .cd-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ───── Reimagined: one clean panel, typographic rows, the flowing curve as the link ───── */
+.cd { gap: 0; counter-reset: cd; }
+.cd-head { padding: 0 clamp(20px, 2.4vw, 36px) 12px; }
+.cd-rows { display: contents; }
+.cd > .cd-row { counter-increment: cd; position: relative; padding: clamp(20px, 2.2vw, 30px) clamp(20px, 2.4vw, 36px); background: rgba(255,255,255,.78);
+  border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); border-top: 1px solid var(--border-subtle); }
+.cd > .cd-row:first-of-type { border-radius: 24px 24px 0 0; }
+.cd > .cd-row:last-of-type { border-radius: 0 0 24px 24px; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 40px 80px -60px rgba(74,39,28,.45); }
+.cd-ch, .cd-dl { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; clip-path: none; filter: none; }
+.cd-ic { display: none; }
+.cd-ch p, .cd-dl p { font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
+.cd-ch b, .cd-dl b { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; font: 600 clamp(1.05rem, 1.25vw, 1.2rem)/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+.cd-ch b::before { content: "0" counter(cd); font: 500 11.5px/1 var(--mono); color: var(--cyan-700); padding: 5px 7px; border-radius: 999px; background: var(--cyan-50); border: 1px solid var(--cyan-200); transform: translateY(-2px); }
+.cd-dl b::before { content: ""; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--brand-500); box-shadow: 0 0 0 4px var(--brand-100); transform: translateY(-2px); }
+.cd-dl p { color: var(--ink-2); }
+.cd-dl b { color: var(--brand-800, #6f3b29); }
+@media (max-width: 760px) {
+  .cd > .cd-row { margin-bottom: 0; grid-template-rows: auto 52px auto; }
+}
+.cd-wave { left: 16px; right: 16px; width: auto; }
+.cd-wave { width: calc(100% - 32px); }
+
+/* Balance: the statistics read as evidence, not headlines; the panel's headings hold their own */
+#gap .stat .n { font-size: clamp(2rem, 2.8vw, 2.6rem); color: var(--ink-2); }
+#gap .stat { padding-top: 20px; gap: 6px; }
+#gap .stat p { font-size: 14.5px; }
+#gap .cd { margin-top: clamp(28px, 3vw, 44px); }
+.cd-ch b, .cd-dl b { font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
+.cd-h { font-size: clamp(1.2rem, 1.6vw, 1.5rem); }
+
+/* The bridge line from the statistics into the panel; a one-time reading cue lights each row in turn */
+.cd-lead { margin: clamp(36px, 4vw, 52px) 0 0; font: 500 clamp(1.05rem, 1.3vw, 1.2rem)/1.4 var(--display); color: var(--ink-2); }
+#gap .cd { margin-top: clamp(18px, 2vw, 26px); }
+.cd > .cd-row { transition: background-color .5s ease, box-shadow .5s ease; }
+.cd > .cd-row.on { background: #fff; box-shadow: inset 3px 0 0 var(--brand-500); }
+
+/* ───── Two separate boxes: "Your challenge" on the left, "ClinMaker delivers" on the right.
+   Each row's two cells join their column's box; the flowing curve and the mark sit in the open gap between. ───── */
+.cd > .cd-row { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.cd > .cd-row:first-of-type, .cd > .cd-row:last-of-type { border: 0; border-radius: 0; box-shadow: none; }
+.cd-head { padding: 0 0 12px; }
+.cd-head .cd-h { padding-inline: clamp(20px, 2.2vw, 30px); }
+.cd > .cd-row > .cd-ch, .cd > .cd-row > .cd-dl { padding: clamp(20px, 2.2vw, 30px) clamp(20px, 2.2vw, 30px);
+  border-left: 1px solid var(--bx-line); border-right: 1px solid var(--bx-line); border-top: 1px solid var(--bx-div); transition: background-color .5s ease, box-shadow .5s ease; }
+.cd > .cd-row > .cd-ch { --bx-line: var(--cyan-200); --bx-div: rgba(14,116,144,.12); background: rgba(255,255,255,.82); }
+.cd > .cd-row > .cd-dl { --bx-line: var(--brand-200); --bx-div: rgba(177,94,65,.14); background: linear-gradient(120deg, rgba(255,255,255,.9), var(--brand-50)); }
+.cd > .cd-head + .cd-row > .cd-ch, .cd > .cd-head + .cd-row > .cd-dl { border-top-color: var(--bx-line); border-radius: 22px 22px 0 0; }
+.cd > .cd-row:last-of-type > .cd-ch, .cd > .cd-row:last-of-type > .cd-dl { border-bottom: 1px solid var(--bx-line); border-radius: 0 0 22px 22px; }
+.cd > .cd-row:last-of-type > .cd-ch { box-shadow: 0 40px 70px -56px rgba(14,116,144,.45); }
+.cd > .cd-row:last-of-type > .cd-dl { box-shadow: 0 40px 70px -56px rgba(147,78,54,.5); }
+/* Reading cue: the row in focus lights in both boxes */
+.cd > .cd-row.on { background: none; box-shadow: none; }
+.cd > .cd-row.on > .cd-ch { background: #fff; box-shadow: inset 3px 0 0 var(--cyan); }
+.cd > .cd-row.on > .cd-dl { background: #fff; box-shadow: inset 3px 0 0 var(--brand-500); }
+@media (max-width: 760px) {
+  /* Phones: one column, so each challenge and its answer are their own small cards */
+  .cd > .cd-row { margin-bottom: 18px; }
+  .cd > .cd-row > .cd-ch, .cd > .cd-row > .cd-dl { border: 1px solid var(--bx-line); border-radius: 18px; }
+  .cd > .cd-row:last-of-type > .cd-ch { box-shadow: none; }
+}
+
+/* ───── Every challenge and every answer is its own box, with space between the rows; larger text ───── */
+.cd { gap: clamp(14px, 1.4vw, 20px); }
+.cd-head { margin-bottom: calc(-1 * clamp(4px, .6vw, 8px)); }
+.cd > .cd-row > .cd-ch, .cd > .cd-row > .cd-dl,
+.cd > .cd-head + .cd-row > .cd-ch, .cd > .cd-head + .cd-row > .cd-dl,
+.cd > .cd-row:last-of-type > .cd-ch, .cd > .cd-row:last-of-type > .cd-dl { border: 1px solid var(--bx-line); border-radius: 20px; }
+.cd > .cd-row > .cd-ch { box-shadow: 0 26px 50px -40px rgba(14,116,144,.45); }
+.cd > .cd-row > .cd-dl { box-shadow: 0 26px 50px -40px rgba(147,78,54,.5); }
+.cd > .cd-row.on > .cd-ch { box-shadow: inset 3px 0 0 var(--cyan), 0 26px 50px -36px rgba(14,116,144,.5); }
+.cd > .cd-row.on > .cd-dl { box-shadow: inset 3px 0 0 var(--brand-500), 0 26px 50px -36px rgba(147,78,54,.55); }
+.cd-ch b, .cd-dl b { font-size: clamp(1.2rem, 1.55vw, 1.45rem); margin-bottom: 8px; }
+.cd-ch p, .cd-dl p { font-size: clamp(16px, 1.15vw, 17.5px); line-height: 1.6; }
+.cd-ch b::before { font-size: 12.5px; }
+@media (max-width: 760px) { .cd { gap: 0; } .cd-head { margin-bottom: 0; } }
+
+/* ───── Column headers as labelled tabs: a teal "Your challenge" and a filled brand "ClinMaker delivers" with the mark ───── */
+.cd-head { align-items: end; margin-bottom: 0; }
+.cd-head .cd-h { justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 20px 10px 14px;
+  border-radius: 999px; font: 600 clamp(1.05rem, 1.3vw, 1.2rem)/1 var(--display); letter-spacing: -0.005em; }
+.cd-head .cd-h-l { color: var(--cyan-700); background: #fff; border: 1px solid var(--cyan-200); box-shadow: 0 14px 30px -22px rgba(14,116,144,.55); }
+.cd-head .cd-h-r { color: #fff; background: linear-gradient(120deg, var(--brand-600), var(--brand-500)); border: 1px solid var(--brand-600); box-shadow: 0 16px 32px -20px rgba(177,94,65,.7); }
+.cd-h-ic { width: 22px; height: 22px; padding: 4px; box-sizing: content-box; border-radius: 50%; background: var(--cyan-50); color: var(--cyan-700); margin-block: -4px; }
+.cd-h-mk { width: 26px; height: 26px; padding: 2px; box-sizing: content-box; border-radius: 50%; background: rgba(255,255,255,.18); margin-block: -4px; }
+.cd-head { padding-bottom: 0; }
+#gap .cd { margin-top: clamp(28px, 3vw, 40px); }
+
+/* Headers span their column, as wide as the boxes below, with larger type */
+.cd-head .cd-h { justify-self: stretch; gap: 14px; padding: clamp(14px, 1.4vw, 20px) clamp(20px, 2.2vw, 30px); border-radius: 20px;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem); letter-spacing: -0.015em; }
+.cd-h-ic { width: 26px; height: 26px; padding: 6px; margin-block: -6px; }
+.cd-h-mk { width: 32px; height: 32px; padding: 3px; margin-block: -6px; }
+
+/* ───── "Current state": the statistics in their own bordered box, ahead of the "Where it starts" story ───── */
+.stats-box { position: relative; padding: clamp(30px, 3vw, 40px) clamp(22px, 2.6vw, 40px) clamp(24px, 2.4vw, 32px);
+  border: 1px solid var(--border); border-radius: 24px; background: rgba(255,255,255,.72); box-shadow: 0 30px 60px -48px rgba(74,39,28,.45); }
+.stats-tag { position: absolute; top: 0; left: clamp(22px, 2.6vw, 40px); transform: translateY(-50%); margin: 0;
+  padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 13px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+#gap .stats-box .stats { margin-top: 0; border-top: 0; }
+#gap .stats-box .stat { padding-top: 0; }
+#gap .stats-box + .gap-grid { margin-top: clamp(44px, 5vw, 72px); }
+@media (max-width: 720px) { #gap .stats-box .stat { padding: 16px 0; } #gap .stats-box .stat:first-child { padding-top: 0; } #gap .stats-box .stat:last-child { border-bottom: 0; padding-bottom: 0; } }
+
+/* Headers step back: no filled box, just the label and a coloured rule across the column, so the boxes below lead */
+.cd-head .cd-h { padding: 0 0 12px 4px; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font-size: clamp(1.15rem, 1.45vw, 1.35rem); gap: 10px; }
+.cd-head .cd-h-l { color: var(--cyan-700); border-bottom: 2px solid var(--cyan-200); }
+.cd-head .cd-h-r { color: var(--brand-700); border-bottom: 2px solid var(--brand-300, #eab29c); }
+.cd-h-ic { width: 18px; height: 18px; padding: 5px; margin-block: -5px; }
+.cd-h-mk { width: 20px; height: 20px; padding: 4px; margin-block: -5px; background: var(--brand-600); }
+.cd-head { margin-bottom: clamp(2px, .4vw, 6px); }
+
+/* More air between the "Where it starts" text and the challenge boxes */
+#gap .gap-grid + .cd { margin-top: clamp(64px, 7vw, 112px); }
+
+/* ───── Current state: a bigger tag and numbers that pop ───── */
+.stats-tag { padding: 11px 22px; font-size: clamp(14px, 1.1vw, 16px); letter-spacing: .08em; }
+.stats-box { padding-top: clamp(40px, 3.8vw, 52px); }
+#gap .stats-box .stat .n { font-size: clamp(2.8rem, 4.4vw, 4rem); font-weight: 600; letter-spacing: -0.03em;
+  background: linear-gradient(120deg, var(--brand-700), var(--brand-500)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#gap .stats-box .stat .n sup { -webkit-text-fill-color: var(--brand-600); }
+#gap .stats-box .stat p { font-size: clamp(15px, 1.1vw, 16.5px); color: var(--ink-2); }
+
+/* ───── The challenge and delivers set is read as one piece: a single panel holds headers and all six boxes ───── */
+#gap .cd { padding: clamp(26px, 3vw, 44px) clamp(20px, 2.6vw, 40px) clamp(28px, 3vw, 44px); border: 1px solid var(--border);
+  border-radius: 28px; background: linear-gradient(160deg, rgba(236,246,248,.75), rgba(255,255,255,.55) 45%, rgba(253,241,235,.8));
+  box-shadow: 0 40px 80px -60px rgba(74,39,28,.4); }
+@media (max-width: 760px) { #gap .cd { padding: 22px 14px; border-radius: 22px; } }
+#gap .gap-grid + .cd { margin-top: clamp(48px, 5vw, 80px); }
+
+/* ───── One panel holds the whole story: Current state, Where it starts, and the challenge → delivers set ───── */
+.gap-panel { padding: clamp(44px, 4.6vw, 68px) clamp(20px, 3.4vw, 56px) clamp(28px, 3.4vw, 56px); border: 1px solid var(--border);
+  border-radius: 32px; background: rgba(255,255,255,.55); box-shadow: 0 50px 100px -70px rgba(74,39,28,.45); }
+.gap-panel .stats-box { background: #fff; }
+.gap-panel .cd { background: linear-gradient(160deg, rgba(236,246,248,.8), rgba(255,255,255,.7) 45%, rgba(253,241,235,.85)); box-shadow: none; }
+@media (max-width: 760px) { .gap-panel { padding: 36px 12px 16px; border-radius: 24px; } }
+
+/* ───── Current state as one trial line: the build bar, then the amendments that follow ───── */
+#gap .tl-fallback { display: none !important; }
+.tl { padding-top: 6px; }
+.tl-nums { display: grid; grid-template-columns: 22% 1fr 1fr; gap: 0 clamp(20px, 3vw, 48px); }
+.tl-n { display: grid; gap: 8px; align-content: start; }
+.tl-n b { font: 600 clamp(2.6rem, 4.2vw, 3.8rem)/1 var(--display); letter-spacing: -0.03em; background: linear-gradient(120deg, var(--brand-700), var(--brand-500)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tl-n b sup { font-size: .28em; vertical-align: top; position: relative; top: .3em; margin-left: 3px; -webkit-text-fill-color: var(--brand-600); }
+.tl-n span { font-size: 15px; color: var(--ink-2); line-height: 1.4; max-width: 18em; }
+.tl-n.n2 { padding-left: 0; }
+.tl-track { position: relative; height: 14px; margin-top: 28px; }
+.tl-line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: var(--border); border-radius: 2px; }
+.tl-bar { position: absolute; left: 0; top: 2px; bottom: 2px; width: 22%; border-radius: 6px; background: linear-gradient(90deg, var(--brand-400, #e08e6e), var(--brand-600)); transform-origin: left center; }
+.tl-m { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--brand-600); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--brand-200); }
+.tl-m.m1 { left: 40%; } .tl-m.m2 { left: 62%; } .tl-m.m3 { left: 84%; }
+.tl-axis { display: grid; grid-template-columns: 22% 1fr 1fr; gap: 0 clamp(20px, 3vw, 48px); margin-top: 12px; font: 500 12px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted); }
+.tl-axis span:nth-child(2) { display: none; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .tl-bar { animation: tl-grow linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+  .tl-m { animation: tl-pop linear both; animation-timeline: view(); }
+  .tl-m.m1 { animation-range: entry 40% cover 44%; } .tl-m.m2 { animation-range: entry 55% cover 48%; } .tl-m.m3 { animation-range: entry 70% cover 52%; }
+}}
+@keyframes tl-grow { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes tl-pop { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
+@media (max-width: 860px) { #gap .tl { display: none; } #gap .tl-fallback { display: grid !important; } }
+
+/* ───── SCOPE 365 recognition: the hero medallion links down to its own section ───── */
+.rec-award { display: grid; grid-template-columns: clamp(180px, 20vw, 260px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center;
+  padding: clamp(28px, 4vw, 56px); border: 1px solid var(--border); border-radius: 28px; background: var(--mesh, linear-gradient(120deg, #fbefe8, #eef6f7)); }
+.rec-badge { position: relative; display: grid; place-items: center; }
+.rec-badge::before { content: ""; position: absolute; inset: -8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 70%); }
+.rec-badge img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 24px 40px rgba(28,26,22,.28)); }
+.rec-copy h2 { margin-top: 12px; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.12; letter-spacing: -0.022em; max-width: 22em; }
+.rec-copy > p:not(.label) { margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 36em; }
+.rec-copy .chips { margin-top: 20px; }
+#recognition + #start { padding-top: 0; }
+.award-link { display: grid; justify-items: center; gap: 8px; text-decoration: none; border-radius: 50%; }
+.award-link img { transition: transform var(--t-move) var(--ease), filter var(--t-move) var(--ease); }
+.award-link:hover img, .award-link:focus-visible img { transform: scale(1.05) rotate(-3deg); filter: drop-shadow(0 18px 30px rgba(28,26,22,.3)); }
+.award-cue { font: 500 12.5px/1 var(--sans); color: var(--ink-muted); opacity: .85; transition: color var(--t-quick) ease; }
+.award-link:hover .award-cue { color: var(--brand-700); }
+html { scroll-behavior: smooth; }
+#recognition { scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .award-link img { transition: none; } }
+@media (max-width: 760px) { .rec-award { grid-template-columns: 1fr; } .rec-badge { max-width: 180px; } }
+
+/* ───── The "why" statement sits inside the Current state box, below the numbers, after a soft divider ───── */
+#gap .stats-box .gap-grid { margin-top: clamp(28px, 3vw, 40px); padding-top: clamp(28px, 3vw, 40px); position: relative; }
+#gap .stats-box .gap-grid::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-200) 15%, var(--cyan-200) 85%, transparent); }
+#gap .stats-box .gap-grid h2 { margin-top: 0; font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+#gap .stats-box .gap-grid .gap-copy p { font-size: clamp(15.5px, 1.1vw, 17px); }
+#gap .stats-box + .cd { margin-top: clamp(40px, 4vw, 64px); }
+#gap .stats-box .gap-grid::before { height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--brand-300, #eab29c) 12%, var(--cyan-200) 88%, transparent); }
+/* Statement stacked: the heading runs as one full line, the paragraph sits under it */
+#gap .stats-box .gap-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+#gap .stats-box .gap-grid h2 { max-width: none; }
+#gap .stats-box .gap-grid .gap-copy p { max-width: 62em; }
+
+/* ───── The turn: ClinMaker's answer, between the Current state box and the challenge set, in a violet gradient ───── */
+#gap .gap-turn { margin: clamp(40px, 4.5vw, 68px) auto 0; max-width: 24em; text-align: center;
+  font: 600 clamp(1.7rem, 3vw, 2.6rem)/1.18 var(--display); letter-spacing: -0.025em;
+  background: linear-gradient(100deg, #5b37c4 0%, var(--ai-violet, #7850dc) 45%, #a77ff0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#gap .gap-turn + .cd { margin-top: clamp(36px, 4vw, 60px); }
+#gap .gap-turn { text-wrap: balance; }
+/* One line on desktop and tablet; wraps (balanced) on phones */
+#gap .gap-turn { max-width: none; font-size: clamp(1.3rem, 2.1vw, 2rem); }
+@media (min-width: 761px) { #gap .gap-turn { white-space: nowrap; } }
+
+/* ───── Challenge / delivers boxes: text scaled to the box, content centred so no box has a dangling gap ───── */
+.cd > .cd-row > .cd-ch, .cd > .cd-row > .cd-dl { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 2.2vw, 32px) clamp(24px, 2.4vw, 36px); }
+.cd-ch b, .cd-dl b { font-size: clamp(1.25rem, 1.75vw, 1.6rem); margin-bottom: 10px; }
+.cd-ch p, .cd-dl p { font-size: clamp(16.5px, 1.28vw, 18.5px); line-height: 1.55; }
+.cd-ch b::before { font-size: 13px; padding: 6px 8px; }
+.cd-dl b::before { width: 10px; height: 10px; }
+.cd-ch b, .cd-dl b { font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
+/* The violet answer now opens the challenge → delivers panel, sized to the panel's own headings */
+#gap .cd > .gap-turn { margin: 0 0 clamp(18px, 2vw, 28px); padding-bottom: clamp(18px, 2vw, 26px); font-size: clamp(1.2rem, 1.75vw, 1.65rem);
+  border-bottom: 1px solid rgba(120,80,220,.16); }
+#gap .stats-box + .cd { margin-top: clamp(40px, 4vw, 64px); }
+
+/* ───── Type scale for the panel: column headers become labels, so the purple line, titles and text step down cleanly ───── */
+.cd-head .cd-h { font: 600 clamp(12.5px, .95vw, 14px)/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; gap: 10px; padding-bottom: 14px; }
+.cd-h-ic { width: 14px; height: 14px; padding: 5px; margin-block: -5px; }
+.cd-h-mk { width: 16px; height: 16px; padding: 4px; margin-block: -5px; }
+#gap .cd > .gap-turn { font-size: clamp(1.3rem, 1.95vw, 1.75rem); }
+.cd-ch b, .cd-dl b { font-size: clamp(1.1rem, 1.46vw, 1.35rem); }
+
+/* Column labels: 2pt larger, text in the ClinMaker mark's gradient (coral → violet → teal) */
+.cd-head .cd-h { font-size: clamp(15px, 1.1vw, 16.5px); }
+.cd-head .cd-h > span { background: linear-gradient(90deg, #d87654 0%, #7850dc 55%, #0e7490 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* The panel's opening line: left-aligned, in the same ClinMaker gradient as the column labels */
+#gap .cd > .gap-turn { text-align: left; margin-left: 0; background: linear-gradient(90deg, #d87654 0%, #7850dc 55%, #0e7490 100%); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; max-width: 100%; }
+#gap .cd > .gap-turn { border-bottom: 0; padding-bottom: 0; margin-bottom: clamp(26px, 2.6vw, 38px); }
+
+/* ───── "ClinMaker" set as the wordmark wherever it appears in content: Inter 900, tight, Clin in ink, Maker in brand coral ───── */
+.cm-wm { font-family: var(--brandfont); font-weight: 900; letter-spacing: -0.04em; text-transform: none; background: none;
+  color: var(--ink); -webkit-text-fill-color: var(--ink); }
+.cm-wm > span { color: var(--brand-500); -webkit-text-fill-color: var(--brand-500); }
+.cd-head .cd-h .cm-wm { font-size: 1.15em; letter-spacing: -0.03em; margin-right: .1em; }
+/* Column labels in sentence case (not capitals) */
+.cd-head .cd-h { text-transform: none; letter-spacing: -0.005em; font: 600 clamp(16px, 1.25vw, 18px)/1 var(--display); }
+.cd-head .cd-h .cm-wm { font-size: 1.04em; letter-spacing: -0.04em; margin-right: 0; }
+/* Gradient numbers: room for descenders (the y in "days"), which the text clip was cutting off */
+.tl-n b, #gap .stats-box .stat .n { line-height: 1.12; padding-bottom: .1em; margin-bottom: -.06em; }
+
+/* Enough height for the card plus both arcs, so the arcs never touch the card (short screens scroll a little) */
+@media (min-width: 901px) { .hub { min-height: 384px; } }
+/* Challenge / delivers labels: room for descenders under the gradient text, and the exact ClinMaker mark (no coloured disc) */
+.cd-head .cd-h > span { line-height: 1.2; padding-bottom: .12em; margin-bottom: -.12em; }
+.cd-h-mk { width: 30px; height: 30px; padding: 0; margin-block: -6px; margin-right: -2px; background: none; border-radius: 0; }
+
+/* Recognition: badge | citation | proof (video and the SCOPE winners page) */
+.rec-award.rec3 { grid-template-columns: clamp(160px, 16vw, 220px) minmax(0, 1fr) minmax(240px, 300px); }
+.rec-cite { margin-top: 14px; font: 600 16px/1.4 var(--display); color: var(--brand-700); }
+.rec-quote { margin: 14px 0 0; padding-left: 16px; border-left: 3px solid rgba(216,118,84,.5); font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+.rec-quote cite { display: block; margin-top: 8px; font: 500 13px/1 var(--sans); font-style: normal; color: var(--ink-muted); }
+.rec-proof { display: grid; gap: 14px; align-content: center; }
+.rec-proof-k { font: 600 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.rec-video { display: block; text-decoration: none; color: inherit; border-radius: 18px; background: #fff; border: 1px solid rgba(28,26,22,.08); box-shadow: 0 20px 40px -30px rgba(74,39,28,.55); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.rec-video:hover { transform: translateY(-2px); box-shadow: 0 26px 48px -30px rgba(74,39,28,.65); }
+.rec-thumb { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; padding: 14px 16px; color: #fff;
+  background: radial-gradient(70% 90% at 15% 0%, rgba(255,214,196,.45), transparent 60%), linear-gradient(120deg, #c9603f, #a24f73 55%, #6a46d8); }
+.rec-play { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.95); color: #b15e41; box-shadow: 0 10px 24px -8px rgba(0,0,0,.4); }
+.rec-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.rec-thumb-t { font: 600 15px/1.2 var(--display); } .rec-thumb-t small { display: block; margin-top: 3px; font: 500 12px/1.2 var(--sans); opacity: .9; }
+.rec-video-l { display: block; padding: 11px 16px; font: 600 14px/1 var(--sans); color: var(--ink); }
+.rec-link { justify-self: start; font-size: 14.5px; }
+@media (max-width: 1100px) { .rec-award.rec3 { grid-template-columns: clamp(140px, 18vw, 200px) minmax(0, 1fr); } .rec-proof { grid-column: 1 / -1; grid-template-columns: minmax(0, 300px) auto; align-items: center; } .rec-proof-k { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .rec-award.rec3 { grid-template-columns: minmax(0, 1fr); } .rec-proof { grid-template-columns: minmax(0, 1fr); } }
+
+/* In-page player for the award video (youtube-nocookie, loaded only on play) */
+.yt-dlg { width: min(1040px, 92vw); padding: 0; border: 0; border-radius: 18px; background: #000; overflow: visible; box-shadow: 0 40px 100px -30px rgba(0,0,0,.6); }
+.yt-dlg::backdrop { background: rgba(20,16,12,.72); backdrop-filter: blur(4px); }
+.yt-dlg[open] { animation: yt-in .22s ease; }
+@keyframes yt-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+.yt-frame { aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; }
+.yt-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.yt-close { position: absolute; top: -46px; right: 0; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #1c1a16; font: 400 24px/1 var(--sans); cursor: pointer; }
+.yt-close:hover { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .yt-dlg[open] { animation: none; } }
+
+/* Centered home hero (4 Dec 2026): the label, headline, subline and walkthrough link sit on the centre line,
+   like every other page hero. The award medallion is smaller and keeps to its own right-hand column, so the
+   headline stays truly centred and the two never compete. On phones it sits, centred, under the link. */
+.hb3 .hero { grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); grid-template-areas: ". head award" "row row row" "tb tb tb"; }
+.hb3 .hero-head { text-align: center; }
+.hb3 .hero-head h1 { margin-inline: auto; }
+.hb3 .hero-row { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.hb3 .hero-sub { margin-inline: auto; }
+.hb3 .hero-award { justify-self: end; align-self: center; }
+.hb3 .hero-award img { width: clamp(76px, 7vw, 112px); }
+.hb3 .award-cue { font-size: 11.5px; }
+@media (max-width: 1100px) {
+  .hb3 .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "row" "award" "tb"; }
+  .hb3 .hero-award { justify-self: center; margin-top: 18px; }
+}
+@media (max-width: 720px) { .hb3 .hero-award img { width: 84px; } }
+
+/* Column headers (4 Dec 2026): "Your challenge" and "ClinMaker delivers" sit a clear step above the tile
+   headings under them (those run clamp(1.1rem, 1.46vw, 1.35rem)). */
+.cd-head .cd-h { font-size: clamp(1.45rem, 2.1vw, 1.95rem); letter-spacing: -0.02em; gap: 12px; padding-bottom: 16px; }
+.cd-head .cd-h-ic { width: 26px; height: 26px; padding: 6px; margin-block: -8px; }
+.cd-head .cd-h-mk { width: 38px; height: 38px; margin-block: -8px; }

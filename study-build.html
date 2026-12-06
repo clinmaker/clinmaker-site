@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("nav-hold")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Study Build · The casebook built from the protocol · ClinMaker</title>
+  <meta name="description" content="Build a CDASH-aligned casebook from the approved protocol: schedule of activities, forms, codelists, edit checks and completion guidelines, with the SDTM target for each field that has one, exported as CDISC ODM 1.3.2.">
+  <meta name="theme-color" content="#fbf3ee">
+  <meta property="og:title" content="Study Build · ClinMaker">
+  <meta property="og:description" content="A CDASH-aligned casebook built from the structured study, with the SDTM target for each field that has one, exported as CDISC ODM.">
+  <meta property="og:image" content="https://clinmaker.com/assets/logo-lockup-tagline.png">
+  <meta property="og:url" content="https://clinmaker.com/study-build.html">
+  <link rel="canonical" href="https://clinmaker.com/study-build.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27 viewBox=%270 0 64 64%27 fill=%27none%27%3E%3Cpath d=%27M50 14 a22 22 0 1 0 0 36%27 stroke=%27%23d87654%27 stroke-width=%276%27 stroke-linecap=%27round%27 fill=%27none%27%2F%3E%3Cpath d=%27M20 26 Q 26 32 32 26 T 44 26%27 stroke=%27%23d87654%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%2F%3E%3Cpath d=%27M20 38 Q 26 32 32 38 T 44 38%27 stroke=%27%230e7490%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 fill=%27none%27%2F%3E%3Cline x1=%2726%27 y1=%2729%27 x2=%2726%27 y2=%2735%27 stroke=%27%237850dc%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%2F%3E%3Cline x1=%2732%27 y1=%2727%27 x2=%2732%27 y2=%2737%27 stroke=%27%237850dc%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%2F%3E%3Cline x1=%2738%27 y1=%2729%27 x2=%2738%27 y2=%2735%27 stroke=%27%237850dc%27 stroke-width=%271.8%27 stroke-linecap=%27round%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="alternate icon" type="image/png" href="assets/favicon-256.png?v=4">
+  <link rel="apple-touch-icon" href="assets/favicon-256.png?v=4">
+  <link rel="preload" href="assets/fonts/host-grotesk-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>/* Hidden until assets/v7.css applies, so an unstyled first paint never flashes (a giant logo); shown after 3s regardless */html{background:#fbf8f6}body{opacity:0;animation:cm-reveal 0s 3s forwards}@keyframes cm-reveal{to{opacity:1}}</style>
+  <link rel="stylesheet" href="assets/v7.css?v=20261127b">
+  <script src="assets/v7.js?v=20261206b" defer></script>
+  <!-- Plausible: cookie-free analytics (no cookies, no personal data), counted on clinmaker.com only -->
+  <script defer data-domain="clinmaker.com" src="https://plausible.io/js/script.outbound-links.js"></script>
+  <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+  <style>
+    /* Page-level: space under the status pill in a page hero; centre a tall hero screen */
+    .page-hero .eyebrow { margin-bottom: 22px; }
+    .page-hero-grid.mid { align-items: center; }
+  </style>
+  <link rel="stylesheet" href="assets/page-hero.css?v=10">
+  <link rel="stylesheet" href="assets/marketing.css?v=26">
+  <script src="assets/page-hero.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ═══════════ HEADER (shared: copy verbatim to every page) ═══════════ -->
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="./" aria-label="ClinMaker home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M50 14 a22 22 0 1 0 0 36" stroke="#d87654" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M20 26 Q 26 32 32 26 T 44 26" stroke="#d87654" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M20 38 Q 26 32 32 38 T 44 38" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" fill="none"/><line x1="26" y1="29" x2="26" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="32" y1="27" x2="32" y2="37" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="38" y1="29" x2="38" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="wordmark"><span>Clin</span><span class="m">Maker</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li class="nav-item" data-dd>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="dd-product">Platform <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dropdown" id="dd-product">
+            <a class="dd-link" href="platform.html"><b>Overview</b></a>
+            <a class="dd-link" href="use-cases.html"><b>Use Cases</b></a>
+            <div class="dd-sep"></div>
+            <a class="dd-link" href="protocol-workspace.html"><b>Protocol Workspace</b></a>
+            <a class="dd-link" href="study-build.html"><b>Study Build</b></a>
+            <div class="dd-sep"></div>
+            <a class="dd-link" href="security.html"><b>Trust and Compliance</b></a>
+          </div>
+        </li>
+        <li class="nav-item" data-dd>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="dd-resources">Resources <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dropdown" id="dd-resources">
+            <a class="dd-link" href="request.html?type=demo"><b>Request a demo</b></a>
+            <a class="dd-link" href="early-adopter.html"><b>Early Adopter Program</b></a>
+            <a class="dd-link" href="faq.html"><b>FAQ</b></a>
+          </div>
+        </li>
+        <li class="nav-item" data-dd>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="dd-company">About Us <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dropdown" id="dd-company">
+            <a class="dd-link" href="story.html"><b>Story</b></a>
+            <a class="dd-link" href="team.html"><b>Team</b></a>
+            <a class="dd-link" href="who-we-serve.html"><b>Who we Serve</b></a>
+            <a class="dd-link" href="blog.html"><b>Blog</b></a>
+            <a class="dd-link" href="contact.html"><b>Contact</b></a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="request.html?type=demo">Request a demo</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Menu</button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="m-group"><span class="label">Platform</span>
+        <a href="platform.html">Overview</a><a href="use-cases.html">Use Cases</a><a href="protocol-workspace.html">Protocol Workspace</a><a href="study-build.html">Study Build</a><a href="security.html">Trust and Compliance</a>
+      </div>
+      <div class="m-group"><span class="label">Resources</span>
+        <a href="request.html?type=demo">Request a demo</a><a href="early-adopter.html">Early Adopter Program</a><a href="faq.html">FAQ</a>
+      </div>
+      <div class="m-group"><span class="label">About Us</span>
+        <a href="story.html">Story</a><a href="team.html">Team</a><a href="who-we-serve.html">Who we Serve</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="m-actions">
+        <a class="btn btn-primary" href="request.html?type=demo">Request a demo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="band-top fade grain" aria-labelledby="sb-h">
+  <div class="wrap page-hero mk-hero">
+    <p class="crumbs"><a href="./">Home</a><span>/</span><a href="platform.html">Platform</a><span>/</span><span>Study Build</span></p>
+    <p class="eyebrow"><b>Early adopter program</b>Places now open</p>
+    <h1 id="sb-h">Your casebook, built from the approved protocol.</h1>
+    <p class="mk-sub">Study Build starts the EDC build from the structured study, not from a PDF specification. Visits, CDASH forms and SDTM targets are in place from the first day, and the build exports to the EDC you already run.</p>
+    <div class="mk-ctas">
+      <a class="btn btn-primary" href="request.html?type=demo#request-form">Request a demo</a>
+      <a class="link-arrow" href="request.html?type=early#request-form">Build your own casebook →</a>
+    </div>
+
+    <div class="mk-show">
+      <figure class="mk-shot">
+        <img src="assets/screens/mk/sb-full.webp?v=1" width="2400" height="1043" fetchpriority="high" alt="Study Build: build v1.0 for Medidata Rave on CDASHIG 2.0 and SDTMIG 3.4, the schedule of activities with forms placed on visits, with eleven CDASH forms placed on five visits.">
+        <span class="mk-pin" style="left:38%;top:14%"><i></i>Protocol, CDASH and SDTM versions pinned</span>
+        <span class="mk-pin cy" style="right:4%;top:24%"><i></i>Every form placed on its visits</span>
+        <span class="mk-pin vi" style="left:34%;top:58%"><i></i>Standard CDASH forms, SDTM-ready</span>
+      </figure>
+    </div>
+
+    <div class="mk-proof">
+      <div><b>Starts from the protocol</b><span>Create the build from the structured study.</span></div>
+      <div><b>Standards built in</b><span>CDASH forms with the SDTM target CDASHIG defines for each field.</span></div>
+      <div><b>Your EDC</b><span>Medidata Rave ALS, a Veeva EDC design specification (SDS) or CDISC ODM.</span></div>
+      <div><b>Keeps up with change</b><span>The build flags itself when the protocol moves on.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHAT CHANGES FOR YOUR TEAM ═══════════ -->
+<section class="section" id="outcomes" aria-labelledby="oc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">What changes for your team</p>
+        <h2 id="oc-h">Less re-keying for data management. Cleaner data downstream.</h2>
+      </div>
+      <p>The build stops being a hand-made copy of the protocol and becomes part of the same study, designed to the standards your submission needs.</p>
+    </div>
+    <ol class="mk-outs">
+      <li class="mk-out sb">
+        <div class="mk-otx">
+          <p class="mk-who">Start from the protocol</p>
+          <h3>No more building from a PDF spec.</h3>
+          <p>Create the build from the approved, structured study. The protocol, CDASH and SDTM versions are pinned to the build, so everyone knows exactly what it was built from.</p>
+          <ul class="mk-ticks"><li>Built from the structured study</li><li>Protocol, CDASH and SDTM versions pinned</li><li>Or start a manual build when you need one</li></ul>
+        </div>
+        <figure class="mk-oimg"><video class="pf-clip" src="assets/screens/b3/q-sb-1.mp4?v=4" poster="assets/screens/b3/q-sb-1a.webp?v=4" width="1600" height="1200" muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;border-radius:26px" aria-label="Starting a new build: choose how to start, then the build settings."></video></figure>
+      </li>
+      <li class="mk-out flip sb">
+        <div class="mk-otx">
+          <p class="mk-who">Standards built in</p>
+          <h3>Standard forms, with SDTM targets already mapped.</h3>
+          <p>Pick forms from a CDASH library. Every field carries its CDASH variable and SDTM target, so the downstream mapping is designed in from the first form, not worked out after the data arrives.</p>
+          <ul class="mk-ticks"><li>CDASH form library</li><li>SDTM variable and dataset, where CDASHIG defines one</li><li>Lineage from each field back to its source</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-2b.webp?v=4" width="1600" height="1200" loading="lazy" alt="The Adverse Events eCRF, each field with its CDASH and SDTM variable."></figure>
+      </li>
+      <li class="mk-out sb">
+        <div class="mk-otx">
+          <p class="mk-who">Schedule and sign-off</p>
+          <h3>The schedule and the approvals, in one place.</h3>
+          <p>Place forms on the visits in the schedule of activities, then take each form through review and approval, with a record of every decision.</p>
+          <ul class="mk-ticks"><li>Forms placed on visits</li><li>Form-level review and approval</li><li>History on every change</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-3.webp?v=4" width="1600" height="1200" loading="lazy" alt="The schedule of activities with forms placed on Screening, Baseline and Week 4."></figure>
+      </li>
+      <li class="mk-out flip sb">
+        <div class="mk-otx">
+          <p class="mk-who">Protocol changes</p>
+          <h3>When the protocol changes, the build knows.</h3>
+          <p>A build linked to the study flags itself as out of date when the protocol moves on. For an amendment, your team opens a new draft from the approved build in one step, and the approved one stays as it is. Every build is checked against 36 configuration tests and signed off before its final export.</p>
+          <ul class="mk-ticks"><li>Out-of-date flag against the protocol</li><li>A new draft per amendment, in one step</li><li>Checked and signed off before final export to Rave, Veeva EDC or ODM</li></ul>
+        </div>
+        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-5.webp?v=4" width="1600" height="1200" loading="lazy" alt="Build checks before export."></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ A SPEC-BASED BUILD VS A CLINMAKER BUILD ═══════════ -->
+<section class="section alt" id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Why it matters</p>
+        <h2 id="cmp-h">A build from a specification, compared with a build from the study.</h2>
+      </div>
+      <p>The EDC at the end is the same. What changes is how much is retyped on the way, and how much survives the next amendment.</p>
+    </div>
+    <div class="mk-cmp" style="--cols:2" role="table" aria-label="A specification-based build compared with a ClinMaker build">
+      <div class="mk-row hd" role="row"><span role="columnheader"></span><span role="columnheader">A build from a specification</span><span class="cm" role="columnheader">A <span class="cm-wm">Clin<span>Maker</span></span> build</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Starting point</span><span data-h="Specification" role="cell">A PDF protocol and a separate build specification.</span><span class="cm" data-h="ClinMaker" role="cell">The approved, structured study.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Forms</span><span data-h="Specification" role="cell">Designed from scratch, or copied from the last study.</span><span class="cm" data-h="ClinMaker" role="cell">CDASH library forms with the SDTM targets CDASHIG defines.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">SDTM mapping</span><span data-h="Specification" role="cell">Worked out after the data arrives.</span><span class="cm" data-h="ClinMaker" role="cell">Designed in from the first form.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Amendments</span><span data-h="Specification" role="cell">Found by re-reading the protocol.</span><span class="cm" data-h="ClinMaker" role="cell">The build flags itself out of date, and your team opens a new draft in one step.</span></div>
+      <div class="mk-row" role="row"><span class="mk-k" role="rowheader">Handoff to the EDC</span><span data-h="Specification" role="cell">Re-keyed into the EDC designer.</span><span class="cm" data-h="ClinMaker" role="cell">Exported as Rave ALS, a Veeva EDC SDS or CDISC ODM.</span></div>
+    </div>
+    <p class="mk-cmp-note">The comparison describes typical ways of working. Individual processes vary.</p>
+  </div>
+</section>
+
+<!-- ═══════════ GET STARTED ═══════════ -->
+<section class="section" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="td grain">
+      <div>
+        <p class="label">Get started</p>
+        <h2 id="start-h">See a casebook come out of a protocol.</h2>
+        <p class="lead">A 30-minute live demo builds a casebook from a structured protocol and exports it for your EDC. As an early adopter, you then build one of your own studies alongside your current process, so you can compare the results side by side.</p>
+        <div class="td-ctas">
+          <a class="btn btn-primary" href="request.html?type=demo#request-form">Request a demo</a>
+          <a class="link-arrow" href="request.html?type=early#request-form">Build your casebook as an early adopter →</a>
+        </div>
+      </div>
+      <div class="deliv">
+        <div><span class="d">Demo</span><a href="request.html?type=demo#request-form"><b>A 30-minute live walkthrough</b><span class="s">Protocol to casebook, on our demo study.</span></a></div>
+        <div><span class="d">Early adopters</span><a href="request.html?type=early#request-form"><b>Scoped to one study</b><span class="s">Runs alongside a study you've already built, so you can compare the results side by side.</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<!-- ═══════════ FOOTER (shared: copy verbatim to every page; footnotes optional) ═══════════ -->
+<footer class="site-footer ft-slim ft-full">
+  <div class="wrap">
+    <div class="ft-top ft-4">
+      <div class="ft-brand">
+
+        <a class="brand" href="./" aria-label="ClinMaker home">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M50 14 a22 22 0 1 0 0 36" stroke="#d87654" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M20 26 Q 26 32 32 26 T 44 26" stroke="#d87654" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M20 38 Q 26 32 32 38 T 44 38" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" fill="none"/><line x1="26" y1="29" x2="26" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="32" y1="27" x2="32" y2="37" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/><line x1="38" y1="29" x2="38" y2="35" stroke="#7850dc" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="wordmark"><span>Clin</span><span class="m">Maker</span></span>
+        </a>
+        <svg class="ft-tagline" viewBox="0 0 224.9 14" role="img" aria-label="Standards at the core. Submission at the finish."><text x="0" y="10.5" textLength="224.9" lengthAdjust="spacing">Standards at the core. Submission at the finish.</text></svg>
+        <span class="mono">contact@clinmaker.com</span>
+      </div>
+      <div class="ft-col"><h4>Platform</h4><ul>
+        <li><a href="platform.html">Overview</a></li>
+        <li><a href="use-cases.html">Use Cases</a></li>
+        <li><a href="protocol-workspace.html">Protocol Workspace</a></li>
+        <li><a href="study-build.html">Study Build</a></li>
+        <li><a href="security.html">Trust and Compliance</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Resources</h4><ul>
+        <li><a href="request.html?type=demo">Request a demo</a></li>
+        <li><a href="early-adopter.html">Early Adopter Program</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>About Us</h4><ul>
+        <li><a href="story.html">Story</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="who-we-serve.html">Who we Serve</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="ft-connect">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/clinmaker" data-social="linkedin" rel="noopener" target="_blank" aria-label="ClinMaker on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span><span class="cm-wm">Clin<span>Maker</span></span></span></a></li>
+          <li><a href="https://x.com/ClinMaker" data-social="x" rel="noopener" target="_blank" aria-label="ClinMaker on X, @ClinMaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg><span>@ClinMaker</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <span>© 2026 <span class="cm-wm">Clin<span>Maker</span></span>, LLC</span>
+      <nav aria-label="Legal"><a href="careers.html">Careers</a><a href="news.html">News</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

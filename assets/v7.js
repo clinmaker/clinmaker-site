@@ -430,6 +430,10 @@
       if (!picked) { status.hidden = false; status.className = 'form-status warn'; status.textContent = 'Choose at least one: a demo or the early adopter program.'; return; }
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var endpoint = form.getAttribute('action') || '';
+      /* Demo requests go to the demo form (demo@); anything that includes the early adopter program,
+         including both ticked, goes to the early adopter form (earlyadopter@). */
+      var early = form.querySelector('input[name="request"][value="early adopter program"]');
+      if (early && early.checked && form.getAttribute('data-early-action')) endpoint = form.getAttribute('data-early-action');
       if (endpoint.indexOf('__FORMSPREE_ENDPOINT__') !== -1 || !endpoint) {
         status.hidden = false; status.className = 'form-status warn';
         status.textContent = 'This form is not connected yet. Please email contact@clinmaker.com and we will reply within two business days.';

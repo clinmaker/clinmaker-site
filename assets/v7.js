@@ -443,7 +443,7 @@
       fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
           status.hidden = false;
-          if (r.ok) { status.className = 'form-status ok'; status.textContent = 'Thank you. We have your request and will reply within two business days.'; form.reset(); }
+          if (r.ok) { status.className = 'form-status ok'; status.textContent = 'Thank you. We have your request and will reply within two business days.'; if (window.plausible) window.plausible(endpoint === form.getAttribute('data-early-action') ? 'Early adopter request' : 'Demo request'); form.reset(); }
           else { status.className = 'form-status warn'; status.textContent = 'Something went wrong sending the form. Please email contact@clinmaker.com.'; }
         })
         .catch(function () { status.hidden = false; status.className = 'form-status warn'; status.textContent = 'We could not reach the form service. Please email contact@clinmaker.com.'; })
@@ -471,5 +471,12 @@
       var p = video.play(); if (p && p.catch) p.catch(function () {});
       video.focus();
     });
+  });
+
+  /* Analytics (Plausible, cookie-free): count clicks on email links. Outbound links (LinkedIn, X, SCOPE 365)
+     are counted by Plausible's outbound-links script; form requests are counted when a request is sent. */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (a && window.plausible) window.plausible('Email click', { props: { address: a.getAttribute('href').slice(7).split('?')[0] } });
   });
 })();

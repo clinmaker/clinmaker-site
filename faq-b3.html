@@ -19,7 +19,10 @@
   <link rel="preload" href="assets/fonts/inter-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>/* Hidden until assets/v7.css applies, so an unstyled first paint never flashes (a giant logo); shown after 3s regardless */html{background:#fbf8f6}body{opacity:0;animation:cm-reveal 0s 3s forwards}@keyframes cm-reveal{to{opacity:1}}</style>
   <link rel="stylesheet" href="assets/v7.css?v=20261127b">
-  <script src="assets/v7.js?v=20261206a" defer></script>
+  <script src="assets/v7.js?v=20261206b" defer></script>
+  <!-- Plausible: cookie-free analytics (no cookies, no personal data), counted on clinmaker.com only -->
+  <script defer data-domain="clinmaker.com" src="https://plausible.io/js/script.outbound-links.js"></script>
+  <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
   <link rel="stylesheet" href="assets/hero-pmap.css?v=10">
   <link rel="stylesheet" href="assets/hero-mkt.css?v=26">
   <script src="assets/hero-pmap.js?v=2" defer></script>
@@ -113,7 +116,7 @@
       <div class="mk-faq">
         <details><summary><span class="q">How do you support our validation?</span></summary><p><span class="cm-wm">Clin<span>Maker</span></span> is designed for 21 CFR Part 11, EU Annex 11 and ICH E6(R3) controls. The sponsor or CRO validates a system for its intended use, and we support that work: we walk your QA team through the audit trail, e-signatures, roles and AI controls, in the product.</p></details>
         <details><summary><span class="q">How do electronic signatures work?</span></summary><p>The signer re-enters their password and gives a reason. The signature is linked to the record it signs, such as an approved protocol, an amendment impact assessment or an export override.</p></details>
-        <details><summary><span class="q">Do you train AI on our data?</span></summary><p><span class="ph" hidden data-todo>[to confirm: AI provider data terms] </span>A patient-identifier filter checks every prompt before it reaches a model, and AI drafts, extractions and decisions are written to the audit trail. A person decides on every suggestion.</p></details>
+        <details><summary><span class="q">Do you train AI on our data?</span></summary><p>A patient-identifier filter checks every prompt before it reaches a model, and AI drafts, extractions and decisions are written to the audit trail. A person decides on every suggestion.</p></details>
         <details><summary><span class="q">Can we export everything?</span></summary><p>Yes. The study exports as USDM JSON once it passes the export checks, or with a signed override. The casebook exports as CDISC ODM 1.3.2 XML, with codelists from CDISC Controlled Terminology where one exists.</p></details>
       </div>
     </div>

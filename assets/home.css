@@ -655,3 +655,14 @@ html { scroll-behavior: smooth; }
   .hd-title .a b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (max-width: 760px) { .hd-title .a { gap: 4px; } }
+
+/* Phones: the three before/after pairs become a swipe row. The intro line stays put above the cards. */
+@media (max-width: 600px) {
+  #gap .cd { container-type: inline-size; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; column-gap: 12px; row-gap: 0;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  #gap .cd::-webkit-scrollbar { display: none; }
+  #gap .cd > .cd-head { display: none; }
+  #gap .cd > .gap-turn { grid-row: 1; grid-column: 1 / span 3; position: sticky; left: 0; justify-self: start; width: 100cqw; max-width: none; }
+  #gap .cd > .cd-row { grid-row: 2; display: flex; flex-direction: column; gap: 10px; margin: 0; scroll-snap-align: start; }
+  #gap .cd > .cd-row > .cd-bridge { display: none; }
+}

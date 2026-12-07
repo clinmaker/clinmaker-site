@@ -23,6 +23,48 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('menu-open')) { closeMenu(); toggle.focus(); } });
   }
 
+  /* Phones: footer menus fold behind "+" (each opens on tap). On wider screens the headings stay plain text. */
+  var phone = window.matchMedia('(max-width: 600px)');
+  var ftTop = doc.querySelector('.ft-top.ft-4');
+  if (ftTop) {
+    var folds = [];
+    each('.ft-col', function (c, i) {
+      var h = c.querySelector('h4'), ul = c.querySelector('ul');
+      if (!h || !ul) return;
+      ul.id = ul.id || 'ft-list-' + i;
+      var b = doc.createElement('button');
+      b.type = 'button'; b.className = 'ft-fold'; b.setAttribute('aria-controls', ul.id);
+      while (h.firstChild) b.appendChild(h.firstChild);
+      h.appendChild(b);
+      b.addEventListener('click', function () { if (phone.matches) b.setAttribute('aria-expanded', String(c.classList.toggle('open'))); });
+      folds.push(b);
+    }, ftTop);
+    var syncFolds = function () {
+      ftTop.classList.add('ft-folds');
+      folds.forEach(function (b) {
+        if (phone.matches) { b.removeAttribute('tabindex'); b.setAttribute('aria-expanded', String(b.closest('.ft-col').classList.contains('open'))); }
+        else { b.setAttribute('tabindex', '-1'); b.removeAttribute('aria-expanded'); }
+      });
+    };
+    syncFolds();
+    if (phone.addEventListener) phone.addEventListener('change', syncFolds); else phone.addListener(syncFolds);
+  }
+
+  /* Phones: swipe rows. The dots under each row follow the card in view. */
+  each('.sw-hint', function (h) {
+    var sc = h.previousElementSibling, dots = h.querySelectorAll('.sw-dots i'), raf = 0;
+    if (!sc || !dots.length) return;
+    var paint = function () {
+      var cards = Array.prototype.filter.call(sc.children, function (c) { return c.offsetParent !== null && !c.classList.contains('gap-turn') && !c.classList.contains('hd'); });
+      if (!cards.length) return;
+      var k = 0, best = Infinity, x0 = cards[0].offsetLeft;
+      if (sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 2) k = cards.length - 1;
+      else cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - x0 - sc.scrollLeft); if (d < best) { best = d; k = i; } });
+      Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle('on', i === k); });
+    };
+    sc.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
+  });
+
   /* Dropdowns: click or keyboard opens, Escape or outside click closes */
   var items = Array.prototype.slice.call(doc.querySelectorAll('.nav-item[data-dd]'));
   function closeAll(except) {

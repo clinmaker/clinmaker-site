@@ -628,14 +628,20 @@ html { scroll-behavior: smooth; }
 
 /* Phones: no text under 12px in the opening diagram and award link */
 @media (max-width: 760px) {
-  .hb3 .award-cue { font-size: 12.5px; }
   .hn-t small { font-size: 12px; white-space: normal; }
-  .hd-top .pill, .pill { font-size: 12px; }
   .hd-k { font-size: 12px; }
   .hd-secs li span { font-size: 12px; }
   .hd-raw { font-size: 12px; line-height: 1.5; }
   .hl-k { font-size: 12px; }
   .hub-layer .svc, .hub-std .std { font-size: 12.5px; }
+}
+/* Phones and touch screens (tablets): the award link and status pills. (On tablets the diagram's small code-style
+   tags stay as they are: at 12px they no longer fit their tiles.) */
+@media (max-width: 760px), (any-pointer: coarse) {
+  .hb3 .award-cue { font-size: 12.5px; }
+  .hd-top .pill, .pill { font-size: 12px; }
+  .td-team a { position: relative; }
+  .td-team a::after { content: ""; position: absolute; inset: -10px -6px; }
 }
 
 /* Phones: the award badge appears with the headline instead of after it, so there is no empty gap */

@@ -542,3 +542,12 @@ main > .section.flush-top { padding-top: 0; }
   .ft-folds .ft-col.open ul { padding-bottom: 10px; }
   .ft-folds .ft-connect { margin-top: 18px; }
 }
+
+/* Phones: feature rows (Protocol Workspace, Study Build) as swipe cards, screenshot on top, then the text */
+@media (max-width: 600px) {
+  .mk-outs.sw > .mk-out { display: flex !important; flex-direction: column; justify-content: flex-start; gap: 16px; align-items: stretch;
+    background: #fff; border: 1px solid rgba(28,26,22,.08); border-radius: 20px; padding: 14px 16px 20px; box-shadow: 0 18px 40px -30px rgba(74,39,28,.35); }
+  .mk-outs.sw > .mk-out > .mk-oimg { order: -1; margin: 0 !important; }
+  .mk-outs.sw .mk-out h3 { font-size: 1.4rem; margin-top: 10px; }
+  .mk-outs.sw .mk-out p { font-size: 15.5px; margin-top: 10px; }
+}

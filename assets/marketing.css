@@ -646,3 +646,13 @@ main > .section.flush-top { padding-top: 0; }
   .mk-row > .cm { border-left: 1px solid rgba(216,118,84,.22) !important; border-radius: 0 !important; margin: 0 !important; }
   .mk-row.hd > .cm { font-size: 15px; }
 }
+
+/* Tablets in portrait: the Study Build video row stacks, with the video cropped to its dialog, so the dialog text
+   is readable (side by side it would be too small; a video can't use the phone close-up crop) */
+@media (min-width: 601px) and (max-width: 980px) {
+  .mk-out.tb-stack { grid-template-columns: minmax(0, 1fr) !important; gap: 24px; }
+  .mk-oimg.tb-crop { position: relative; overflow: hidden; aspect-ratio: var(--ar); border-radius: 20px; background: #fff;
+    box-shadow: 0 30px 60px -32px rgba(74,39,28,.45), 0 0 0 1px rgba(28,26,22,.07); }
+  .mk-oimg.tb-crop > video { width: var(--z) !important; max-width: none !important; height: auto !important;
+    margin: var(--my) 0 0 var(--mx) !important; border-radius: 0 !important; }
+}

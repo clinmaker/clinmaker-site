@@ -469,3 +469,29 @@ main > .section.flush-top { padding-top: 0; }
   html:has(.site-header.menu-open) { overflow: hidden; }
   .site-header.menu-open::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(28,26,22,.32); }
 }
+
+/* ───── Phones: no text under 12px, and small links get a bigger tap area ───── */
+@media (max-width: 760px) {
+  /* Text: labels, tags and headings that were 10–11.5px */
+  .ft-top.ft-4 .ft-col h4, .ft-top.ft-4 .ft-connect h4, .ft-connect h4 { font-size: 12.5px; }
+  .eyebrow b { font-size: 12px; }
+  .pmx-h, .pmx-band b { font-size: 12.5px; }
+  .st-n, .spec-list dt, .rec-dl dt { font-size: 12.5px; }
+  .hb3 .award-cue, .award-cue { font-size: 12.5px; }
+  .hn-t small { font-size: 12px; white-space: normal; }
+  .hd-top .pill, .pill { font-size: 12px; }
+  .hd-k, .hd-k span { font-size: 12px; }
+  .hd-secs li span { font-size: 12px; }
+  .hd-raw, .hd-raw mark { font-size: 12px; line-height: 1.5; }
+  .hl-k { font-size: 12px; }
+  .hub-layer .svc, .hub-std .std { font-size: 12.5px; }
+
+  /* Tap targets: footer menus get real spacing; other small links get an invisible larger hit area so nothing moves */
+  .ft-top.ft-4 .ft-col ul { gap: 0; }
+  .ft-top.ft-4 .ft-col a { display: inline-block; padding-block: 8px; }
+  .ft-legal nav { gap: 6px 22px; }
+  .ft-legal nav a, .crumbs a, sup a, a.brand, .link-arrow, .link-play, .mk-sub a, dd a, .rec-link { position: relative; }
+  .ft-legal nav a::after, .crumbs a::after, sup a::after, a.brand::after, .link-arrow::after, .link-play::after, .mk-sub a::after, dd a::after {
+    content: ""; position: absolute; inset: -10px -6px; }
+  sup a::after { inset: -12px -10px; }
+}

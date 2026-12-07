@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 {%- comment -%}
   One page layout for blog posts (_blog) and news items (_news), written in Pages CMS.
-  Front matter: title, date, category, summary, cover, cover_alt, authors (keys from _data/authors.yml),
+  Front matter: title, date, category, summary, cover, cover_alt, share_image (optional), authors (keys from _data/authors.yml),
   and for news only: external_url (the card links out instead) and date_display (shown instead of the date).
 {%- endcomment -%}
 {%- assign wm = '<span class="cm-wm">Clin<span>Maker</span></span>' -%}
@@ -10,6 +10,9 @@
   {%- if page.cover contains '://' -%}{%- assign cover_src = page.cover -%}{%- assign cover_abs = page.cover -%}
   {%- else -%}{%- assign cover_src = page.cover | prepend: '/' | replace: '//', '/' -%}{%- assign cover_abs = cover_src | prepend: site.url -%}{%- endif -%}
 {%- else -%}{%- assign cover_abs = site.url | append: '/assets/og/clinmaker-card.jpg' -%}{%- endif -%}
+{%- comment -%} share_image (optional): a JPG or PNG copy of the cover for link previews, since some apps don't show WebP {%- endcomment -%}
+{%- if page.share_image -%}{%- if page.share_image contains '://' -%}{%- assign cover_abs = page.share_image -%}
+  {%- else -%}{%- assign cover_abs = page.share_image | prepend: '/' | replace: '//', '/' | prepend: site.url -%}{%- endif -%}{%- endif -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign mins = words | plus: 199 | divided_by: 200 -%}{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
 {%- assign names = '' | split: '' -%}

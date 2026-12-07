@@ -55,6 +55,11 @@ content:
         label: Cover image description
         type: string
         description: What the image shows, for screen readers.
+      - name: share_image
+        label: Share image (optional)
+        type: image
+        options: { extensions: [jpg, jpeg, png] }
+        description: Only if the cover is a WebP file. A JPG or PNG copy of the cover, used when the post is shared, because some apps don't show WebP.
       - name: authors
         label: Authors
         type: select

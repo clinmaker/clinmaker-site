@@ -5,6 +5,7 @@ category: From the founders
 summary: Every clinical trial begins with a protocol, and almost every trial then rebuilds it. After more than 50 years between us in clinical data management, we decided to change that.
 card_summary: Every clinical trial begins with a protocol, and almost every trial then rebuilds it. The problem we kept living with, why we decided to build it, and what we are trying to achieve.
 cover: /assets/blog/why-we-built-clinmaker.webp
+share_image: /assets/blog/why-we-built-clinmaker.jpg
 cover_alt: One study scattered across documents, emails and spreadsheets, compared with the same study built once on one governed metadata spine.
 authors:
   - sunish

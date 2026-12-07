@@ -9,7 +9,7 @@
 {%- if page.cover -%}
   {%- if page.cover contains '://' -%}{%- assign cover_src = page.cover -%}{%- assign cover_abs = page.cover -%}
   {%- else -%}{%- assign cover_src = page.cover | prepend: '/' | replace: '//', '/' -%}{%- assign cover_abs = cover_src | prepend: site.url -%}{%- endif -%}
-{%- else -%}{%- assign cover_abs = site.url | append: '/assets/og/clinmaker-share.jpg' -%}{%- endif -%}
+{%- else -%}{%- assign cover_abs = site.url | append: '/assets/og/clinmaker-card.jpg' -%}{%- endif -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign mins = words | plus: 199 | divided_by: 200 -%}{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
 {%- assign names = '' | split: '' -%}
@@ -28,6 +28,11 @@
   <meta property="og:description" content="{{ page.summary | strip_newlines | escape }}">
   <meta property="og:image" content="{{ cover_abs }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="ClinMaker">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.summary | strip_newlines | escape }}">
+  <meta name="twitter:image" content="{{ cover_abs }}">{% if page.cover_alt %}
+  <meta property="og:image:alt" content="{{ page.cover_alt | escape }}">{% endif %}
   <meta property="og:url" content="{{ abs_url }}">
   <link rel="canonical" href="{{ abs_url }}">
   <meta property="og:type" content="article">

@@ -17,6 +17,10 @@
       var open = header.classList.toggle('menu-open');
       toggle.setAttribute('aria-expanded', String(open));
     });
+    /* Tapping the dimmed page behind the menu, or Escape, closes it */
+    var closeMenu = function () { header.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); };
+    header.addEventListener('click', function (e) { if (e.target === header && header.classList.contains('menu-open')) closeMenu(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('menu-open')) { closeMenu(); toggle.focus(); } });
   }
 
   /* Dropdowns: click or keyboard opens, Escape or outside click closes */

@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/fonts/inter-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>/* Hidden until assets/v7.css applies, so an unstyled first paint never flashes (a giant logo); shown after 3s regardless */html{background:#fbf8f6}body{opacity:0;animation:cm-reveal 0s 3s forwards}@keyframes cm-reveal{to{opacity:1}}</style>
   <link rel="stylesheet" href="assets/v7.css?v=20261127b">
-  <script src="assets/v7.js?v=20261206b" defer></script>
+  <script src="assets/v7.js?v=20261206c" defer></script>
   <!-- Plausible: cookie-free analytics (no cookies, no personal data), counted on clinmaker.com only -->
   <script defer data-domain="clinmaker.com" src="https://plausible.io/js/script.outbound-links.js"></script>
   <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
@@ -33,7 +33,7 @@
     .page-hero-grid.mid { align-items: center; }
   </style>
   <link rel="stylesheet" href="assets/page-hero.css?v=10">
-  <link rel="stylesheet" href="assets/marketing.css?v=27">
+  <link rel="stylesheet" href="assets/marketing.css?v=28">
   <script src="assets/page-hero.js?v=4" defer></script>
 </head>
 <body>
@@ -116,8 +116,9 @@
     </div>
 
     <div class="mk-show">
-      <figure class="mk-shot">
+      <figure class="mk-shot ph-crop" style="--ar:960/913;--z:250.0%;--mx:-7.5%;--my:-13.6%">
         <img src="assets/screens/mk/sb-full.webp?v=1" width="2400" height="1043" fetchpriority="high" alt="Study Build: build v1.0 for Medidata Rave on CDASHIG 2.0 and SDTMIG 3.4, the schedule of activities with forms placed on visits, with eleven CDASH forms placed on five visits.">
+        <span class="mk-cap" aria-hidden="true">Standard CDASH forms, SDTM-ready</span>
         <span class="mk-pin" style="left:38%;top:14%"><i></i>Protocol, CDASH and SDTM versions pinned</span>
         <span class="mk-pin cy" style="right:4%;top:24%"><i></i>Every form placed on its visits</span>
         <span class="mk-pin vi" style="left:34%;top:58%"><i></i>Standard CDASH forms, SDTM-ready</span>
@@ -160,7 +161,7 @@
           <p>Pick forms from a CDASH library. Every field carries its CDASH variable and SDTM target, so the downstream mapping is designed in from the first form, not worked out after the data arrives.</p>
           <ul class="mk-ticks"><li>CDASH form library</li><li>SDTM variable and dataset, where CDASHIG defines one</li><li>Lineage from each field back to its source</li></ul>
         </div>
-        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-2b.webp?v=4" width="1600" height="1200" loading="lazy" alt="The Adverse Events eCRF, each field with its CDASH and SDTM variable."></figure>
+        <figure class="mk-oimg ph-crop" style="--ar:720/744;--z:222.2%;--mx:-45.6%;--my:-6.7%"><img src="assets/screens/b3/q-sb-2b.webp?v=4" width="1600" height="1200" loading="lazy" alt="The Adverse Events eCRF, each field with its CDASH and SDTM variable."></figure>
       </li>
       <li class="mk-out sb">
         <div class="mk-otx">
@@ -169,7 +170,7 @@
           <p>Place forms on the visits in the schedule of activities, then take each form through review and approval, with a record of every decision.</p>
           <ul class="mk-ticks"><li>Forms placed on visits</li><li>Form-level review and approval</li><li>History on every change</li></ul>
         </div>
-        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-3.webp?v=4" width="1600" height="1200" loading="lazy" alt="The schedule of activities with forms placed on Screening, Baseline and Week 4."></figure>
+        <figure class="mk-oimg ph-crop" style="--ar:992/660;--z:161.3%;--mx:-5.6%;--my:-36.3%"><img src="assets/screens/b3/q-sb-3.webp?v=4" width="1600" height="1200" loading="lazy" alt="The schedule of activities with forms placed on Screening, Baseline and Week 4."></figure>
       </li>
       <li class="mk-out flip sb">
         <div class="mk-otx">
@@ -178,7 +179,7 @@
           <p>A build linked to the study flags itself as out of date when the protocol moves on. For an amendment, your team opens a new draft from the approved build in one step, and the approved one stays as it is. Every build is checked against 36 configuration tests and signed off before its final export.</p>
           <ul class="mk-ticks"><li>Out-of-date flag against the protocol</li><li>A new draft per amendment, in one step</li><li>Checked and signed off before final export to Rave, Veeva EDC or ODM</li></ul>
         </div>
-        <figure class="mk-oimg"><img src="assets/screens/b3/q-sb-5.webp?v=4" width="1600" height="1200" loading="lazy" alt="Build checks before export."></figure>
+        <figure class="mk-oimg ph-crop" style="--ar:1024/408;--z:156.2%;--mx:-5.5%;--my:-38.7%"><img src="assets/screens/b3/q-sb-5.webp?v=4" width="1600" height="1200" loading="lazy" alt="Build checks before export."></figure>
       </li>
     </ol>
   </div>

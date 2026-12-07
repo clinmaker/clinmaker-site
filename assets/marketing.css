@@ -445,3 +445,27 @@ main > .section.flush-top { padding-top: 0; }
     radial-gradient(45% 60% at 94% 14%, rgba(220,239,243,.95), rgba(220,239,243,0) 70%),
     radial-gradient(50% 60% at 85% 92%, rgba(216,204,246,.55), rgba(216,204,246,0) 70%),
     linear-gradient(180deg, #eef6f7, #f2f6f6); }
+
+/* ───── Phones: product screenshots shown as a readable close-up (each image sets its own crop: --ar, --z, --mx, --my) ───── */
+.ph-crop { display: block; }
+.mk-cap { display: none; }
+@media (max-width: 600px) {
+  .ph-crop { position: relative; overflow: hidden; aspect-ratio: var(--ar); }
+  .ph-crop > img { width: var(--z) !important; max-width: none !important; height: auto !important; aspect-ratio: auto !important; object-fit: fill !important;
+    margin: var(--my) 0 0 var(--mx) !important; border-radius: 0 !important; box-shadow: none !important; }
+  .mk-shot.ph-crop, .mk-oimg.ph-crop { border-radius: 20px; background: #fff; box-shadow: 0 30px 60px -32px rgba(74,39,28,.45), 0 0 0 1px rgba(28,26,22,.07); }
+  .mk-shot.ph-crop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 32%; background: linear-gradient(rgba(255,255,255,0), #fff 78%); pointer-events: none; }
+  .mk-cap { display: block; position: absolute; z-index: 1; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 8px 13px; border-radius: 999px;
+    background: rgba(28,26,22,.88); color: #fff; font: 500 13px/1.25 var(--sans); }
+}
+
+/* ───── Header: solid once the page scrolls, so text no longer shows through behind the logo ───── */
+.site-header.scrolled .nav, .site-header.menu-open .nav { background: #fff; border-color: rgba(28,26,22,.08); box-shadow: 0 10px 28px -16px rgba(74,39,28,.35); }
+
+/* ───── Phone menu: solid panel, page dimmed and held still behind it, fits above the browser toolbar ───── */
+.site-header.menu-open .mobile-nav { background: #fff; max-height: calc(100vh - var(--nav-h) - 24px); max-height: calc(100dvh - var(--nav-h) - 24px); overscroll-behavior: contain;
+  box-shadow: 0 30px 60px -20px rgba(74,39,28,.45); }
+@media (max-width: 1000px) {
+  html:has(.site-header.menu-open) { overflow: hidden; }
+  .site-header.menu-open::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(28,26,22,.32); }
+}

@@ -275,7 +275,7 @@ a.mk-post:hover { border-color: rgba(216,118,84,.35); }
 .ft-top.ft-4 .ft-col a:hover { color: var(--brand-700); }
 .ft-top.ft-4 .ft-connect ul { flex-direction: column; align-items: flex-start; gap: 8px; }
 @media (max-width: 980px) { .ft-top.ft-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-top.ft-4 .ft-brand { grid-column: 1 / -1; } }
-@media (max-width: 560px) { .ft-top.ft-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ft-top.ft-4 .ft-connect ul { flex-direction: row; } }
+@media (max-width: 560px) { .ft-top.ft-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ft-top.ft-4 .ft-connect { grid-column: 1 / -1; } .ft-top.ft-4 .ft-connect ul { flex-direction: row; flex-wrap: wrap; } }
 
 /* Leadership team: name cards without headshots, with a LinkedIn link */
 #founders .person { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 32px); border-radius: 24px; background: #fff; border: 1px solid rgba(28,26,22,.07); box-shadow: 0 30px 60px -50px rgba(74,39,28,.5); }

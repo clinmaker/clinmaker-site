@@ -503,3 +503,9 @@ main > .section.flush-top { padding-top: 0; }
   .ft-brand .wordmark { font-size: 48px; }
   .ft-tagline { width: 270px; margin-top: -8.4px; }
 }
+
+/* Phones, Early Adopter page: the opening paragraph splits after the offer, and the "Limited places" tag sits above its line */
+@media (max-width: 600px) {
+  .ea-hero .mk-sub .ea-more { display: block; margin-top: 14px; font-size: 15.5px; line-height: 1.55; color: var(--ink-muted); }
+  .ea-hero .eyebrow { flex-direction: column; gap: 8px; padding: 8px 16px 10px; border-radius: 20px; text-align: center; }
+}

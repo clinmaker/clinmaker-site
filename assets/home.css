@@ -637,3 +637,21 @@ html { scroll-behavior: smooth; }
   .hl-k { font-size: 12px; }
   .hub-layer .svc, .hub-std .std { font-size: 12.5px; }
 }
+
+/* Phones: the award badge appears with the headline instead of after it, so there is no empty gap */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .hero-award img { animation-duration: .6s; animation-delay: 0s; }
+}
+
+/* Phones: with 12px text the sample document needs more room. Its box now grows to fit the text (the list and the text share one grid cell),
+   and the file name and "Word" tag no longer overlap */
+@media (max-width: 760px) {
+  .hd-body { display: grid; }
+  .hd-body > * { grid-area: 1 / 1; min-width: 0; }
+  .hd-raw { position: relative; inset: auto; }
+  .hd-top { gap: 6px; }
+  .hd-top .pill { padding: 4px 6px; }
+  .hd-title .a { min-width: 0; }
+  .hd-title .a b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 760px) { .hd-title .a { gap: 4px; } }

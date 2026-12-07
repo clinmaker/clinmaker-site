@@ -551,3 +551,20 @@ main > .section.flush-top { padding-top: 0; }
   .mk-outs.sw .mk-out h3 { font-size: 1.4rem; margin-top: 10px; }
   .mk-outs.sw .mk-out p { font-size: 15.5px; margin-top: 10px; }
 }
+
+/* Phones: review fixes. Screenshots in swipe cards zoom in to stay readable in the narrower card (same top-left corner),
+   swipe cards keep their own height, summary-box labels sit above their text, larger tap areas for the blog
+   author links and footnote numbers, and tighter line spacing in Privacy headings that wrap. */
+@media (max-width: 600px) {
+  .sw { align-items: flex-start !important; }
+  .sw .ph-crop { --k: 1.25; }
+  .sw .ph-crop > img { width: calc(var(--z) * var(--k)) !important;
+    margin: calc(var(--my) * var(--k)) 0 0 calc(var(--mx) * var(--k)) !important; }
+  .deliv > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 760px) {
+  .bp-authors li a { position: relative; }
+  .bp-authors li a::after { content: ""; position: absolute; inset: -10px -10px; }
+  sup a::after { inset: -12px -12px; }
+  .prose h2 { line-height: 1.2; }
+}

@@ -545,6 +545,7 @@ main > .section.flush-top { padding-top: 0; }
   .ft-folds .ft-col:not(.open) ul { display: none !important; }
   .ft-folds .ft-col.open ul { padding-bottom: 10px; }
   .ft-folds .ft-connect { margin-top: 18px; }
+  .ft-folds .ft-brand { padding-bottom: 18px; }
 }
 
 /* Phones: feature rows (Protocol Workspace, Study Build) as swipe cards, screenshot on top, then the text */
@@ -656,3 +657,7 @@ main > .section.flush-top { padding-top: 0; }
   .mk-oimg.tb-crop > video { width: var(--z) !important; max-width: none !important; height: auto !important;
     margin: var(--my) 0 0 var(--mx) !important; border-radius: 0 !important; }
 }
+
+/* Postal address: footer brand column and Contact page */
+.ft-addr { display: block; margin-top: 8px; font: 400 13px/1.5 var(--sans); font-style: normal; color: var(--ink-muted); }
+.spec-list address { font-style: normal; }

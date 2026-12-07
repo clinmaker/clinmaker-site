@@ -495,3 +495,11 @@ main > .section.flush-top { padding-top: 0; }
     content: ""; position: absolute; inset: -10px -6px; }
   sup a::after { inset: -12px -10px; }
 }
+
+/* Phones: footer logo lockup 20% larger, so its tagline reads at about 12px (every size scales together) */
+@media (max-width: 760px) {
+  .ft-brand .brand { margin-top: -11px; margin-left: -13px; }
+  .ft-brand .brand svg { width: 67px; height: 67px; margin-right: -6px; }
+  .ft-brand .wordmark { font-size: 48px; }
+  .ft-tagline { width: 270px; margin-top: -8.4px; }
+}

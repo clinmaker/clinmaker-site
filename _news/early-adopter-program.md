@@ -33,7 +33,9 @@ Places are limited so the founding team can support each study directly. Organiz
   
 About ClinMaker   
   
-ClinMaker is a clinical technology startup company for biotech and pharma sponsors and CROs. Most protocols are still documents that no system can read, so teams retype each study into every tool and rebuild it with every amendment. ClinMaker turns the protocol into one structured study, using the ICH M11, CDISC USDM and CDISC CDASH standards, and builds the study database from it, so trials start sooner and amendments no longer mean a rebuild. Its founders have more than 50 years of combined experience in clinical data management and statistical programming. ClinMaker is based in Massachusetts, and its mission is to make the work behind clinical trials simpler, faster and submission-ready. Learn more at [www.clinmaker.com](http://www.clinmaker.com).
+ClinMaker is a clinical technology startup company for biotech and pharma sponsors and CROs. Most protocols are still documents that no system can read, so teams retype each study into every tool and rebuild it with every amendment. ClinMaker turns the protocol into one structured study, using the ICH M11, CDISC USDM and CDISC CDASH standards, and builds the study database from it, so trials start sooner and amendments no longer mean a rebuild. Its founders have more than 50 years of combined experience in clinical data management and statistical programming. ClinMaker is based in Massachusetts, and its mission is to make the work behind clinical trials simpler, faster and submission-ready. 
+
+Learn more at [www.clinmaker.com](http://www.clinmaker.com).
 
 Ted Basile  
 ClinMaker LLC  

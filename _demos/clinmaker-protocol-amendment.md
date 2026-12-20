@@ -7,8 +7,9 @@ summary: >-
   see how Clinmaker can help you complete your amendment efficiently by helping
   you understand the risk before you proceed with your amendments but also give
   you the complete workflow to complete the amendment,
+poster: /assets/uploads/demo-clinmaker-protocol-amendment.jpg
 featured: false
-order: 10
+order: 7
 date: 2026-12-20
 published: true
 ---

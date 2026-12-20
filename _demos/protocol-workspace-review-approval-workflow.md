@@ -1,5 +1,5 @@
 ---
-title: Protocol Workspace - Review, Approval workflow
+title: "Draft, review and approve the protocol"
 youtube: https://youtu.be/pMsGEqfSx7A
 module: Protocol Workspace
 duration: "4.43"

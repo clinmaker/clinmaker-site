@@ -1,5 +1,5 @@
 ---
-title: "Protocol Workspace - Schedule of Activities "
+title: "Build the schedule of activities"
 youtube: https://youtu.be/7IuBoO36lvQ
 module: Protocol Workspace
 duration: "3.08"

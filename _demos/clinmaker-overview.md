@@ -1,5 +1,5 @@
 ---
-title: ClinMaker Overview
+title: "Why we built ClinMaker"
 youtube: https://youtu.be/ruY0ocEz2oA
 module: Platform tour
 duration: "2:09"

@@ -1,5 +1,5 @@
 ---
-title: Just bring your protocol in word format, ClinMaker will take care of the rest
+title: "Import a protocol from Word"
 youtube: https://youtu.be/FMv5Uvq8ry4
 module: Protocol Workspace
 duration: "2.46"

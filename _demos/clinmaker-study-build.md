@@ -1,5 +1,5 @@
 ---
-title: ClinMaker - Study Build
+title: "Build the study from the approved protocol"
 youtube: https://youtu.be/Ooq3BjMiIi8
 module: Study Build
 duration: "4.36"

@@ -1,5 +1,5 @@
 ---
-title: ClinMaker Protocol Workspace
+title: "Start a protocol and design it as data"
 youtube: https://youtu.be/yy1gCZOzYoI
 module: Protocol Workspace
 duration: "2:23"

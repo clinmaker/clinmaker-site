@@ -156,4 +156,3 @@ html.dc-lock { overflow: hidden; }
   .dc-poster img, .dc-play, .dc-card { transition: none; }
   a:hover .dc-poster img, .dc-card:hover { transform: none; }
 }
-@media (max-width: 600px) { .dc-stats span:last-child { display: none; } }

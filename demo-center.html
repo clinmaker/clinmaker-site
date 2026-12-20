@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="assets/page-hero.css?v=10">
   <link rel="stylesheet" href="assets/marketing.css?v=41">
   <script src="assets/page-hero.js?v=2" defer></script>
-  <link rel="stylesheet" href="assets/demo-center.css?v=1">
+  <link rel="stylesheet" href="assets/demo-center.css?v=2">
   <script src="assets/demo-center.js?v=1" defer></script>
 </head>
 <body>
@@ -118,8 +118,6 @@
 {%- assign feat = demos | where: 'featured', true | first -%}
 {%- unless feat -%}{%- assign feat = demos | first -%}{%- endunless -%}
 {%- assign modules = "Platform tour|Protocol Workspace|Study Build|Trust and Compliance" | split: "|" -%}
-{%- assign total = 0 -%}{%- for d in demos -%}{%- include demo-vars.html d=d -%}{%- assign total = total | plus: dv_secs -%}{%- endfor -%}
-{%- assign total_min = total | divided_by: 60 -%}
 
 <section class="band-top fade grain dc-band" aria-labelledby="pg-h">
   <div class="wrap page-hero mk-hero mk-plain dc-hero">
@@ -127,16 +125,16 @@
     <h1 id="pg-h">See {{ wm }} at work.</h1>
     <p class="mk-sub">Short videos of Protocol Workspace and Study Build, recorded on our demo study. Every video plays right here on the page.</p>
 {%- if demos.size > 0 %}
-    <p class="dc-stats"><span><b>{{ demos.size }}</b> videos</span><span><b>{{ total_min }}</b> minutes in all</span><span>Recorded on our demo study</span></p>
+    <p class="dc-stats"><span><b>{{ demos.size }}</b> videos</span></p>
 {%- endif %}
   </div>
 {%- if feat %}
 {%- include demo-vars.html d=feat %}
   <div class="wrap dc-feat-wrap">
-    <a class="dc-feat" href="https://www.youtube.com/watch?v={{ dv_id }}" data-demo="{{ feat.slug }}" aria-label="Play: {{ feat.title | escape }}, {{ feat.duration }}">
+    <a class="dc-feat" href="https://www.youtube.com/watch?v={{ dv_id }}" data-demo="{{ feat.slug }}" aria-label="Play: {{ feat.title | escape }}, {{ dv_len }}">
       <span class="dc-poster"><img src="{{ dv_poster }}" alt="" width="1600" height="900" fetchpriority="high"><span class="dc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
       <span class="dc-feat-tx">
-        <span class="dc-meta"><span class="dc-mod" data-m="{{ feat.module | slugify }}">Start here · {{ feat.module }}</span><span class="dc-dur">{{ feat.duration }}</span></span>
+        <span class="dc-meta"><span class="dc-mod" data-m="{{ feat.module | slugify }}">Start here · {{ feat.module }}</span><span class="dc-dur">{{ dv_len }}</span></span>
         <span class="dc-feat-h">{{ feat.title | escape | replace: 'ClinMaker', wm }}</span>
         <span class="dc-feat-p">{{ feat.summary | escape | replace: 'ClinMaker', wm }}</span>
         <span class="dc-watch">Watch the video <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
@@ -170,8 +168,8 @@
       </div>
       <ol class="dc-grid">
 {%- for d in g -%}{%- include demo-vars.html d=d %}
-        <li><a class="dc-card" href="https://www.youtube.com/watch?v={{ dv_id }}" data-demo="{{ d.slug }}" aria-label="Play: {{ d.title | escape }}, {{ d.duration }}">
-          <span class="dc-poster"><img src="{{ dv_poster }}" alt="" width="1600" height="900" loading="lazy"><span class="dc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dc-time">{{ d.duration }}</span></span>
+        <li><a class="dc-card" href="https://www.youtube.com/watch?v={{ dv_id }}" data-demo="{{ d.slug }}" aria-label="Play: {{ d.title | escape }}, {{ dv_len }}">
+          <span class="dc-poster"><img src="{{ dv_poster }}" alt="" width="1600" height="900" loading="lazy"><span class="dc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dc-time">{{ dv_len }}</span></span>
           <span class="dc-tx"><span class="dc-n">{{ forloop.index }}</span><span class="dc-h">{{ d.title | escape | replace: 'ClinMaker', wm }}</span><span class="dc-p">{{ d.summary | escape | replace: 'ClinMaker', wm }}</span>{% if d.chapters.size > 0 %}<span class="dc-ch">{{ d.chapters.size }} chapters</span>{% endif %}</span>
         </a></li>
 {%- endfor %}
@@ -236,7 +234,7 @@
 </dialog>
 <script type="application/json" id="dc-data">[
 {%- for d in demos -%}{%- include demo-vars.html d=d -%}
-{"slug":{{ d.slug | jsonify }},"id":{{ dv_id | jsonify }},"title":{{ d.title | jsonify }},"module":{{ d.module | jsonify }},"m":{{ d.module | slugify | jsonify }},"duration":{{ d.duration | jsonify }},"summary":{{ d.summary | jsonify }},"poster":{{ dv_poster | jsonify }},"chapters":[{%- for c in d.chapters -%}{%- assign cp = c.time | split: ':' -%}{%- assign cs = 0 -%}{%- for x in cp -%}{%- assign cs = cs | times: 60 | plus: x -%}{%- endfor -%}{"t":{{ cs }},"time":{{ c.time | jsonify }},"label":{{ c.label | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}{% unless forloop.last %},{% endunless %}
+{"slug":{{ d.slug | jsonify }},"id":{{ dv_id | jsonify }},"title":{{ d.title | jsonify }},"module":{{ d.module | jsonify }},"m":{{ d.module | slugify | jsonify }},"duration":{{ dv_len | jsonify }},"summary":{{ d.summary | jsonify }},"poster":{{ dv_poster | jsonify }},"chapters":[{%- for c in d.chapters -%}{%- assign cp = c.time | split: ':' -%}{%- assign cs = 0 -%}{%- for x in cp -%}{%- assign cs = cs | times: 60 | plus: x -%}{%- endfor -%}{"t":{{ cs }},"time":{{ c.time | jsonify }},"label":{{ c.label | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ]</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[

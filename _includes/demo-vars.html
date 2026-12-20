@@ -13,5 +13,11 @@
 {%- assign dv_id = dv_id | split: '?' | first | split: '#' | first | split: '/' | first | strip -%}
 {%- if include.d.poster -%}{%- assign dv_poster = include.d.poster | prepend: '/' | replace: '//', '/' -%}
 {%- else -%}{%- assign dv_poster = 'https://i.ytimg.com/vi/' | append: dv_id | append: '/hqdefault.jpg' -%}{%- endif -%}
-{%- assign dv_parts = include.d.duration | default: '0' | split: ':' -%}
+{%- comment -%} Length may be typed 4:12 or 4.12; shown everywhere as m:ss (dv_len). {%- endcomment -%}
+{%- assign dv_parts = include.d.duration | default: '0' | append: '' | strip | replace: '.', ':' | split: ':' -%}
 {%- assign dv_secs = 0 -%}{%- for dv_p in dv_parts -%}{%- assign dv_secs = dv_secs | times: 60 | plus: dv_p -%}{%- endfor -%}
+{%- comment -%} An unquoted 2:17 reaches us as the number 137 (seconds); typed lengths like 4.12 are under 20. {%- endcomment -%}
+{%- assign dv_raw = include.d.duration | default: '0' | append: '' -%}{%- assign dv_num = dv_raw | plus: 0 -%}
+{%- unless dv_raw contains ':' -%}{%- if dv_num >= 20 -%}{%- assign dv_secs = dv_num | floor -%}{%- endif -%}{%- endunless -%}
+{%- assign dv_ss = dv_secs | modulo: 60 -%}{%- if dv_ss < 10 -%}{%- assign dv_ss = dv_ss | prepend: '0' -%}{%- endif -%}
+{%- assign dv_len = dv_secs | divided_by: 60 | append: ':' | append: dv_ss -%}

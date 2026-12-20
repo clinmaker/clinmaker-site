@@ -1,4 +1,4 @@
-# Pages CMS (app.pagescms.org): the browser editor for the Blog and News.
+# Pages CMS (app.pagescms.org): the browser editor for the Blog, News and Demo Center.
 # Saving an entry commits it to main, and GitHub Pages publishes it to clinmaker.com in about a minute.
 # This repository is public: write and approve drafts elsewhere, and paste them in only when ready to publish.
 
@@ -149,3 +149,83 @@ content:
       - name: body
         label: Text
         type: rich-text
+
+  - name: demos
+    label: Demo videos
+    type: collection
+    path: _demos
+    filename: "{primary}.md"
+    view:
+      fields: [title, module, duration, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Short and specific, for example "Build a casebook from the structured study". Also names the file, so choose it before the first save.
+      - name: youtube
+        label: YouTube link
+        type: string
+        required: true
+        description: Paste the video's link from YouTube (Share → Copy). Set the video to Public or Unlisted on YouTube, not Private.
+      - name: module
+        label: Section
+        type: select
+        required: true
+        default: Protocol Workspace
+        options:
+          values: [Platform tour, Protocol Workspace, Study Build, Trust and Compliance]
+        description: Which group the video is listed under on the Demo Center page.
+      - name: duration
+        label: Length
+        type: string
+        required: true
+        description: As minutes:seconds, for example 4:12.
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        options: { maxlength: 220 }
+        description: One or two sentences, shown on the card and beside the player.
+      - name: poster
+        label: Cover image (optional)
+        type: image
+        options: { extensions: [webp, jpg, jpeg, png] }
+        description: A 16:9 still, ideally 1600 × 900. Without one, the site uses YouTube's thumbnail, which loads from YouTube.
+      - name: chapters
+        label: Chapters (optional)
+        type: object
+        list: true
+        description: Moments viewers can jump to. Shown beside the player.
+        fields:
+          - name: time
+            label: Starts at
+            type: string
+            description: minutes:seconds, for example 1:05
+          - name: label
+            label: Chapter
+            type: string
+      - name: featured
+        label: Feature at the top of the page
+        type: boolean
+        default: false
+        description: Only one video should be featured. If several are, the first in order is used.
+      - name: order
+        label: Order
+        type: number
+        default: 10
+        description: Lower numbers come first within each section.
+      - name: date
+        label: Date published
+        type: date
+        required: true
+        options: { format: "yyyy-MM-dd" }
+        description: Used by Google for video search results.
+      - name: published
+        label: Show on the site
+        type: boolean
+        default: true
+        description: Switch off to hide a video without deleting it.

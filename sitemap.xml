@@ -7,6 +7,9 @@
 {%- for p in pages %}
   <url><loc>{{ site.url }}/{% unless p == "index.html" %}{{ p }}{% endunless %}</loc></url>
 {%- endfor %}
+{%- if site.demos.size >= 3 %}
+  <url><loc>{{ site.url }}/demo-center.html</loc></url>
+{%- endif %}
 {%- for doc in site.blog %}
   <url><loc>{{ site.url }}{{ doc.url }}</loc><lastmod>{{ doc.date | date: "%Y-%m-%d" }}</lastmod></url>
 {%- endfor %}

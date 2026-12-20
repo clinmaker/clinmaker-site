@@ -1,7 +1,8 @@
 # GitHub Pages builds this site with Jekyll.
 # The designed pages (index.html, platform.html and so on) have no front matter, so Jekyll copies them unchanged.
-# Only blog posts (_blog), news items (_news), blog.html, news.html and sitemap.xml are built from templates.
-# Posts and news are edited in Pages CMS (see .pages.yml).
+# Only blog posts (_blog), news items (_news), blog.html, news.html, demo-center.html and sitemap.xml are built from templates.
+# Demo videos (_demos) have no pages of their own: they are listed on demo-center.html and play in an overlay.
+# Posts, news and demo videos are edited in Pages CMS (see .pages.yml).
 
 title: ClinMaker
 url: https://clinmaker.com
@@ -19,6 +20,8 @@ collections:
   news:
     output: true
     permalink: /news-:name.html
+  demos:
+    output: false
 
 defaults:
   - scope: { type: blog }

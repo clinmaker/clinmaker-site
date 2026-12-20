@@ -4,8 +4,8 @@ youtube: https://youtu.be/_7hbEjIn1go
 module: Platform tour
 duration: "2:17"
 summary: >-
-  High level overview of ClinMaker. A GxP Clinical data platform that helps you
-  automate your data workflow from Protocol to Submission
+  A high-level overview of ClinMaker, the clinical data platform built to
+  automate your data workflow from protocol to submission.
 poster: /assets/uploads/demo-clinmaker-general-overview.jpg
 featured: false
 order: 1

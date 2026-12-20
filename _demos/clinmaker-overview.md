@@ -4,10 +4,8 @@ youtube: https://youtu.be/ruY0ocEz2oA
 module: Platform tour
 duration: "2:09"
 summary: >-
-  Provides a highlevel overview of the platform ClinMaker, 
-
-  Why did we build the platform, What is ClinMaker, how can ClinMaker add value
-  in your Clinical Development data workflow
+  A high-level overview of ClinMaker: why we built the platform, what it is, and
+  how it adds value to your clinical development data workflow.
 poster: /assets/uploads/demo-clinmaker-overview.jpg
 featured: false
 order: 2

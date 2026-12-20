@@ -4,8 +4,8 @@ youtube: https://youtu.be/yy1gCZOzYoI
 module: Protocol Workspace
 duration: "2:23"
 summary: >-
-  See here how you can draft a new protocol and design it as USDM compliant
-  structured data without ever leaving. 
+  See how to draft a new protocol and design it as USDM structured data, without
+  ever leaving ClinMaker.
 poster: /assets/uploads/demo-clinmaker-protocol-workspace.jpg
 featured: false
 order: 3

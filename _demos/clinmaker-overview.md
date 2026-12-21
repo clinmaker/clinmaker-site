@@ -1,8 +1,8 @@
 ---
-title: "Why we built ClinMaker"
-youtube: https://youtu.be/ruY0ocEz2oA
+title: Why we built ClinMaker
+youtube: https://youtu.be/FWmEjMGRdX8
 module: Platform tour
-duration: "2:09"
+duration: 2:09
 summary: >-
   A high-level overview of ClinMaker: why we built the platform, what it is, and
   how it adds value to your clinical development data workflow.

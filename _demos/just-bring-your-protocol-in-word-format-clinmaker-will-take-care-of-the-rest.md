@@ -1,6 +1,6 @@
 ---
-title: "Import a protocol from Word"
-youtube: https://youtu.be/FMv5Uvq8ry4
+title: ClinMaker - Import a protocol from Word
+youtube: https://youtu.be/g-E12p8pnEU
 module: Protocol Workspace
 duration: "2.46"
 summary: >-

@@ -1,6 +1,6 @@
 ---
-title: "Amend a protocol, from impact to sites and regulator"
-youtube: https://youtu.be/mYsjsvXVqU4
+title: ClinMaker - Amend a protocol, from impact to sites and regulator
+youtube: https://youtu.be/yV0O0-clfxI
 module: Protocol Workspace
 duration: "5.32"
 summary: >-

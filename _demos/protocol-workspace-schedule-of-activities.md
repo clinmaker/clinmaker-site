@@ -1,6 +1,6 @@
 ---
-title: "Build the schedule of activities"
-youtube: https://youtu.be/7IuBoO36lvQ
+title: Build the schedule of activities
+youtube: https://youtu.be/nXJ7SGOKdwo
 module: Protocol Workspace
 duration: "3.08"
 summary: >-

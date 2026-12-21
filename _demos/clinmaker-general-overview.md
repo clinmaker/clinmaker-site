@@ -1,8 +1,8 @@
 ---
-title: "What is ClinMaker?"
-youtube: https://youtu.be/_7hbEjIn1go
+title: What is ClinMaker?
+youtube: https://youtu.be/S4zsXls42Jo
 module: Platform tour
-duration: "2:17"
+duration: 2:17
 summary: >-
   A high-level overview of ClinMaker, the clinical data platform built to
   automate your data workflow from protocol to submission.

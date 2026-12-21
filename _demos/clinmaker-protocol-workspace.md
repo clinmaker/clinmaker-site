@@ -1,8 +1,8 @@
 ---
-title: "Start a protocol and design it as data"
-youtube: https://youtu.be/yy1gCZOzYoI
+title: Start a protocol and design it as data
+youtube: https://youtu.be/qLJGZw7BdoU
 module: Protocol Workspace
-duration: "2:23"
+duration: 2:23
 summary: >-
   See how to draft a new protocol and design it as USDM structured data, without
   ever leaving ClinMaker.

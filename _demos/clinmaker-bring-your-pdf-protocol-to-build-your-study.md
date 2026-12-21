@@ -1,6 +1,6 @@
 ---
-title: "Build the study from a protocol PDF"
-youtube: https://youtu.be/u3YE6vJtnLM
+title: ClinMaker - Build the study from a protocol PDF
+youtube: https://youtu.be/OLr5qNKgHKQ
 module: Study Build
 duration: "1.45"
 summary: >-

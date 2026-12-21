@@ -1,6 +1,6 @@
 ---
-title: "Draft, review and approve the protocol"
-youtube: https://youtu.be/pMsGEqfSx7A
+title: Draft, review and approve the protocol
+youtube: https://youtu.be/JcS_2KqWVjs
 module: Protocol Workspace
 duration: "4.43"
 summary: >-
